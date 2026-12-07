@@ -419,6 +419,10 @@
 .ew-checklist-index { color: var(--ew-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .ew-checklist-label { font-size: 13px; font-weight: 500; line-height: 1.35; }
 .ew-checklist-optional { display: inline-block; margin-left: 7px; color: var(--ew-muted); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.ew-checklist-note { display: inline-block; width: 100%; margin-top: 5px; color: var(--ew-muted); font-size: 12px; font-weight: 400; line-height: 1.45; }
+.ew-checklist-item.is-checked .ew-checklist-note { color: color-mix(in srgb, var(--ew-white) 70%, transparent); text-decoration: none; }
+.ew-checklist-summary-section { padding-top: 40px; }
+.ew-checklist-summary-section h3 { margin: 7px 0 5px; font-size: clamp(22px, 3vw, 30px); line-height: 1.1; letter-spacing: -.03em; }
 .ew-checklist-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--ew-line); border-radius: 50%; color: transparent; transition: background .18s ease, color .18s ease, border-color .18s ease; }
 .ew-checklist-item.is-checked { background: var(--ew-navy); color: var(--ew-white); }
 .ew-checklist-item.is-checked .ew-checklist-index { color: color-mix(in srgb, var(--ew-white) 62%, transparent); }

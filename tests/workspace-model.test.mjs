@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createWorkspaceSeed, internalChecklistItems, isWorkspaceData, invoiceOutstandingByCurrency, invoiceStatus, projectPaymentSummary, safeUrl, today } from "../src/components/workspace/model.ts";
+import { createWorkspaceSeed, internalChecklistItems, securityChecklistItems, isWorkspaceData, invoiceOutstandingByCurrency, invoiceStatus, projectPaymentSummary, safeUrl, today } from "../src/components/workspace/model.ts";
 
 function createFixture() {
   const data = createWorkspaceSeed();
@@ -16,6 +16,16 @@ test("web checklist covers analytics, commerce and operational review", () => {
   for (const id of ["security-review", "api-usage", "cache-pagination", "supabase-usage", "vercel-usage", "usage-alerts", "backup-recovery"]) {
     assert.ok(byId.has(id), `missing checklist item: ${id}`);
   }
+});
+
+test("security checklist has 15 noted controls stored per project", () => {
+  assert.equal(securityChecklistItems.length, 15);
+  const allIds = [...internalChecklistItems, ...securityChecklistItems].map(item => item.id);
+  assert.equal(new Set(allIds).size, allIds.length);
+  for (const item of securityChecklistItems) assert.ok(item.note.length > 40, `missing note: ${item.id}`);
+  const data = createFixture();
+  data.projects[0].internalChecklist = ["custom-404", "sec-idor", "sec-logs"];
+  assert.equal(isWorkspaceData(JSON.parse(JSON.stringify(data))), true);
 });
 
 test("web checklist starts with brand design and tracks each motion decision", () => {

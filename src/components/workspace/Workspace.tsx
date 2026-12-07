@@ -14,7 +14,7 @@ import PortalCalendar, { nextPortalMeeting, PortalMeetingNotice } from "./Portal
 import StagesView, { stageProgress } from "./StagesView";
 import { portalText } from "./copy";
 import { Badge, Icon, Modal } from "./ui";
-import { createWorkspaceSeed, dateLabel, documentKinds, internalChecklistItems, invoiceOutstandingByCurrency, invoiceStatus, isWorkspaceData, money, projectPaymentSummary, safeUrl, today, uid, type BankAccount, type CalendarEvent, type Client, type Collection, type Document, type Invoice, type Message, type MessageAttachment, type Project, type WorkspaceData } from "./model";
+import { createWorkspaceSeed, dateLabel, documentKinds, internalChecklistItems, securityChecklistItems, invoiceOutstandingByCurrency, invoiceStatus, isWorkspaceData, money, projectPaymentSummary, safeUrl, today, uid, type BankAccount, type CalendarEvent, type Client, type Collection, type Document, type Invoice, type Message, type MessageAttachment, type Project, type WorkspaceData } from "./model";
 import { invoicePdfDetails } from "./pdf-details";
 import { download, exportBackup, getFile, importBackup, saveFile, STORAGE_KEY } from "./storage";
 import { createPortalMeeting, deleteBankAccount, deleteWorkspaceEntity, deleteWorkspaceProject, downloadAdminDocument, downloadPortalDocument, downloadPortalInvoice, getPortalFileUrl, getCurrentUser, hasSupabaseConfig, importWorkspaceData, loadAdminWorkspace, loadAllCalendarEvents, loadPortalWorkspace, publicLogoUrl, recordPortalView, replaceCalendarEvents, reschedulePortalMeeting, resolvePortalAccess, saveBankAccount, savePortalEntity, saveWorkspaceEntity, sendAdminMagicLink, sendWorkspaceEmail, setPortalCredentials, signInPortal, signOutPortal, uploadWorkspaceFile, type WorkspaceFileKind } from "./backend";
@@ -362,6 +362,17 @@ export default function Workspace({ mode }: { mode: "portal" | "ops" }) {
   const checklistProject = clientProjects.find(project => project.id === projectId) || clientProjects[0];
   const requiredChecklistItems = internalChecklistItems.filter(item => !("optional" in item && item.optional));
   const completedChecklistItems = requiredChecklistItems.filter(item => checklistProject?.internalChecklist?.includes(item.id)).length;
+  const completedSecurityItems = securityChecklistItems.filter(item => checklistProject?.internalChecklist?.includes(item.id)).length;
+  const checklistRow = (item: { id: string; label: string; optional?: boolean; note?: string }, index: number) => {
+    if (!checklistProject) return null;
+    const checked = checklistProject.internalChecklist?.includes(item.id) || false;
+    return <label className={`ew-checklist-item ${checked ? "is-checked" : ""}`} key={item.id}>
+      <input type="checkbox" checked={checked} onChange={() => action(() => save("projects", { ...checklistProject, internalChecklist: checked ? (checklistProject.internalChecklist || []).filter(id => id !== item.id) : [...(checklistProject.internalChecklist || []), item.id] }))} />
+      <span className="ew-checklist-index">{String(index + 1).padStart(2, "0")}</span>
+      <span className="ew-checklist-label">{item.label}{item.optional && <small className="ew-checklist-optional">Opcional</small>}{item.note && <small className="ew-checklist-note">{item.note}</small>}</span>
+      <span className="ew-checklist-mark" aria-hidden="true"><Icon name="check" size={16} /></span>
+    </label>;
+  };
   const ids = new Set(projects.map(p => p.id));
   const phases = data.tasks.filter(task => ids.has(task.projectId) && task.kind === "Hito");
   const phaseProgress = stageProgress(phases);
@@ -511,16 +522,15 @@ export default function Workspace({ mode }: { mode: "portal" | "ops" }) {
           </div>
           <progress className="ew-checklist-progressbar" value={completedChecklistItems} max={requiredChecklistItems.length} aria-label={`${completedChecklistItems} de ${requiredChecklistItems.length} puntos obligatorios completados`} />
           <div className="ew-checklist-grid">
-            {internalChecklistItems.map((item, index) => {
-              const checked = checklistProject.internalChecklist?.includes(item.id) || false;
-              const optional = "optional" in item && item.optional;
-              return <label className={`ew-checklist-item ${checked ? "is-checked" : ""}`} key={item.id}>
-                <input type="checkbox" checked={checked} onChange={() => action(() => save("projects", { ...checklistProject, internalChecklist: checked ? (checklistProject.internalChecklist || []).filter(id => id !== item.id) : [...(checklistProject.internalChecklist || []), item.id] }))} />
-                <span className="ew-checklist-index">{String(index + 1).padStart(2, "0")}</span>
-                <span className="ew-checklist-label">{item.label}{optional && <small className="ew-checklist-optional">Opcional</small>}</span>
-                <span className="ew-checklist-mark" aria-hidden="true"><Icon name="check" size={16} /></span>
-              </label>;
-            })}
+            {internalChecklistItems.map(checklistRow)}
+          </div>
+          <div className="ew-checklist-summary ew-checklist-summary-section">
+            <div><div className="ew-checklist-eyebrow">Seguridad · web pública</div><h3 id="security-checklist-title">Lo que un atacante prueba primero</h3><div className="ew-muted">Cada punto se prueba en producción con un usuario común antes de dar la web por lanzada.</div></div>
+            <div className="ew-checklist-progress" aria-live="polite"><strong>{completedSecurityItems}<span>/{securityChecklistItems.length}</span></strong><div>controles de seguridad listos</div></div>
+          </div>
+          <progress className="ew-checklist-progressbar" value={completedSecurityItems} max={securityChecklistItems.length} aria-label={`${completedSecurityItems} de ${securityChecklistItems.length} controles de seguridad completados`} />
+          <div className="ew-checklist-grid" aria-labelledby="security-checklist-title">
+            {securityChecklistItems.map(checklistRow)}
           </div>
         </section> : <div className="ew-empty"><Icon name="checklist" size={30} /><h3>No hay proyectos para revisar</h3><div>Creá un proyecto y su checklist aparecerá acá.</div></div>)}
 
