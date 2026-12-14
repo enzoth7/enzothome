@@ -11,16 +11,14 @@
 
 /* Capturas a todo el ancho, con el pie arriba. */
 .an-shot { margin-top: 40px; }
-figure.an-shot > a { position: relative; display: block; overflow: hidden; margin-top: 13px; background: var(--paper); }
-figure.an-shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.an-shot.an-companies > a { aspect-ratio: 1296 / 470; }
-.an-shot.an-log > a { aspect-ratio: 2369 / 1166; }
+figure.an-shot > a { position: relative; display: block; overflow: hidden; margin-top: 13px; border: 1px solid rgb(15 23 42 / 12%); border-radius: 10px; }
+figure.an-shot img { display: block; width: 100%; height: auto; }
 
 /* Portería: dos tablets apaisadas sobre el mismo fondo que la portada. */
 .an-gate { margin-top: 40px; }
 .an-tablets {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;
-  margin-top: 13px; padding: 56px; border-radius: 10px; background: rgb(15 23 42 / 6%);
+  margin-top: 13px;
 }
 .an-tablet { display: block; padding: 16px; border-radius: 26px; background: #111113; }
 .an-tablet img { display: block; width: 100%; height: auto; aspect-ratio: 1228 / 921; border-radius: 6px; }
@@ -42,18 +40,13 @@ figure.an-shot img { display: block; width: 100%; height: 100%; object-fit: cont
 
 @media (max-width: 800px) {
   /* En el celular las capturas se ven más grandes y recortadas a la izquierda, como en Figma. */
-  .an-cover img { left: 0; width: 148.08%; }
   .an-shot { margin-top: 28px; }
-  figure.an-shot > a { margin-top: 9px; }
-  figure.an-shot img { position: absolute; top: 0; left: 0; max-width: none; height: auto; object-fit: initial; }
-  .an-shot.an-companies > a { aspect-ratio: 346 / 193; }
-  .an-shot.an-companies img { width: 138.24%; }
-  .an-shot.an-log > a { aspect-ratio: 346 / 230; }
-  .an-shot.an-log img { width: 134.97%; }
+  figure.an-shot > a { margin-top: 9px; border-radius: 6px; aspect-ratio: 346 / 216; }
+  figure.an-shot img { height: 100%; object-fit: cover; object-position: left top; }
 
   .an-sec { padding-block: 32px 49px; }
   .an-gate { margin-top: 28px; }
-  .an-tablets { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 9px; padding: 14px; border-radius: 6px; }
+  .an-tablets { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 9px; }
   .an-tablet { padding: 9px; border-radius: 16px; }
   .an-tablet img { border-radius: 3px; }
 

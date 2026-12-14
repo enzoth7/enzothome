@@ -8,9 +8,10 @@
   font-size: clamp(2.9375rem, 6.04vw, 5.4375rem); font-weight: 600; letter-spacing: -.044em; line-height: 1.035;
 }
 .pc-lead { max-width: 700px; margin: 34px auto 0; text-align: center; font-size: clamp(1.0625rem, 1.6vw, 1.4375rem); line-height: 1.478; }
-.pc-frame { margin-top: clamp(50px, 5.2vw, 75px); padding: clamp(24px, 3.06vw, 44px); border-radius: 10px; background: rgb(15 23 42 / 6%); }
-.pc-capture { position: relative; display: block; overflow: hidden; aspect-ratio: 1208 / 458; background: var(--paper); }
-.pc-capture img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* La captura principal va sola, sin recuadro gris, a su proporción: sin barras a los costados. */
+.pc-frame { margin-top: clamp(50px, 5.2vw, 75px); }
+.pc-capture { position: relative; display: block; overflow: hidden; border: 1px solid rgb(15 23 42 / 12%); border-radius: 10px; }
+.pc-capture img { display: block; width: 100%; height: auto; }
 
 /* ---------- El trabajo empieza después de la revisión ---------- */
 .pc-work { padding-block: clamp(90px, 10.28vw, 148px) clamp(56px, 5.2vw, 75px); }
@@ -21,8 +22,9 @@
 .pc-work-text { max-width: 826px; margin-top: 24px; font-size: clamp(1.0625rem, 1.53vw, 1.375rem); line-height: 1.38; }
 .pc-work-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
 .pc-work figcaption { font-size: clamp(.9375rem, 1.25vw, 1.125rem); font-weight: 500; line-height: 1.2; }
-.pc-work figure > a { position: relative; display: block; overflow: hidden; margin-top: 13px; aspect-ratio: 634 / 325; background: var(--paper); }
-.pc-work figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Las dos capturas llenan su caja (recortadas desde arriba a la izquierda), sin barras. */
+.pc-work figure > a { position: relative; display: block; overflow: hidden; margin-top: 13px; aspect-ratio: 634 / 325; border: 1px solid rgb(15 23 42 / 12%); border-radius: 8px; }
+.pc-work figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 
 /* ---------- Testimonio ---------- */
 .pc-review { background: var(--black); color: var(--paper); padding-block: 75px 79px; }
@@ -68,18 +70,16 @@
   .pc-back { font-size: 15px; }
   .portfolio .pc-hero h1 { max-width: 348px; margin-top: 43px; line-height: 1.04; }
   .pc-lead { max-width: 340px; margin-top: 24px; line-height: 1.47; }
-  .pc-frame { margin-top: 18px; padding: 14px; border-radius: 6px; }
-  .pc-capture { aspect-ratio: 318 / 190; }
-  /* En el celular la captura se ve más grande y recortada, como en Figma. */
-  .pc-capture img { position: absolute; top: 0; left: -4.4%; width: 130.82%; max-width: none; height: auto; object-fit: initial; }
+  .pc-frame { margin-top: 24px; }
+  /* En el celular la captura se ve más grande: llena la caja y se recorta desde la izquierda. */
+  .pc-capture { aspect-ratio: 346 / 216; border-radius: 6px; }
+  .pc-capture img { height: 100%; object-fit: cover; object-position: left top; }
 
   .pc-work { padding-block: 77px 49px; }
   .pc-work-text { margin-top: 19px; }
   .pc-work-shots { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 28px; }
   .pc-work figure > a { margin-top: 9px; aspect-ratio: 346 / 193; }
-  .pc-work figure img { position: absolute; top: 0; max-width: none; height: auto; object-fit: initial; }
-  .pc-sheet img { left: -.87%; width: 108.09%; }
-  .pc-board img { left: -2.31%; width: 122.25%; }
+  .pc-work figure > a { border-radius: 6px; }
 
   .pc-review { padding-block: 40px 38px; }
   .pc-review blockquote { margin-top: 16px; line-height: 1.25; }

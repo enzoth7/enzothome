@@ -1,7 +1,1 @@
-/* Caso Taxi Control. Usa la portada y el bloque de capturas de pearl.css; acá van los recortes
-   del celular de "Caso, Taxi Control — Mobile 390", que son distintos a los de Pearl. */
-@media (max-width: 800px) {
-  .case-taxi .pc-capture img { left: -5.97%; width: 121.7%; }
-  .case-taxi .pc-sheet img { left: -1.16%; width: 110.12%; }
-  .case-taxi .pc-board img { left: -4.34%; width: 113.58%; }
-}
+/* Caso Taxi Control. Usa la portada y el bloque de capturas de pearl.css, sin reglas propias por ahora. */

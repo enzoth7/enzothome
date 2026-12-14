@@ -2,8 +2,7 @@
    acá van las medidas propias de "Caso, Aserradero — Desktop 1440" y "Mobile 390". */
 
 /* La captura principal se ve entera, sin recorte, en las dos medidas. */
-.case-aserradero .pc-capture { aspect-ratio: 1208 / 755; border-radius: 6px; }
-.case-aserradero .pc-capture img { position: static; width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
+/* (Sale de pearl.css: sin recuadro gris y a su proporción.) */
 
 /* Títulos y textos de las secciones propias */
 .portfolio .as-before h2, .portfolio .as-calendar h2, .portfolio .as-load h2 {
@@ -57,8 +56,9 @@
 
 /* ---------- Celular ---------- */
 @media (max-width: 800px) {
-  .case-aserradero .pc-capture { border-radius: 0; }
-  .case-aserradero .pc-capture img { position: static; left: auto; width: 100%; }
+  /* La portada del aserradero se ve entera también en el celular. */
+  .case-aserradero .pc-capture { aspect-ratio: auto; }
+  .case-aserradero .pc-capture img { height: auto; }
 
   .as-text { margin-top: 18px; line-height: 1.38; }
   .as-shot, .as-calendar-shot, .as-sheet { border-radius: 6px; }
