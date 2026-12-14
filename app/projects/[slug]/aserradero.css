@@ -1,0 +1,84 @@
+/* Caso del aserradero. Usa la portada, el bloque de capturas y el cierre de pearl.css;
+   acá van las medidas propias de "Caso, Aserradero — Desktop 1440" y "Mobile 390". */
+
+/* La captura principal se ve entera, sin recorte, en las dos medidas. */
+.case-aserradero .pc-capture { aspect-ratio: 1208 / 755; border-radius: 6px; }
+.case-aserradero .pc-capture img { position: static; width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
+
+/* Títulos y textos de las secciones propias */
+.portfolio .as-before h2, .portfolio .as-calendar h2, .portfolio .as-load h2 {
+  max-width: 880px; text-wrap: wrap;
+  font-size: clamp(2rem, 3.75vw, 3.375rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.08;
+}
+.as-text { max-width: 900px; margin-top: 24px; font-size: clamp(1.0625rem, 1.53vw, 1.375rem); line-height: 1.38; }
+
+/* Capturas con borde fino, como en Figma */
+.as-shot, .as-calendar-shot, .as-sheet {
+  display: block; overflow: hidden; border: 1px solid rgb(15 23 42 / 12%); border-radius: 8px; background: #fff;
+}
+.as-shot img, .as-calendar-shot img, .as-sheet img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* ---------- Antes: tres planillas superpuestas ---------- */
+.as-before { padding-top: clamp(90px, 10.28vw, 148px); }
+.as-pile { position: relative; aspect-ratio: 1296 / 621; margin-top: 56px; }
+.as-sheet {
+  position: absolute; width: 63.27%; aspect-ratio: 820 / 501;
+  box-shadow: 0 10px 24px rgb(15 23 42 / 16%);
+}
+.as-sheet:nth-child(1) { left: 0; top: 0; }
+.as-sheet:nth-child(2) { left: 18.36%; top: 9.66%; }
+.as-sheet:nth-child(3) { left: 36.73%; top: 19.32%; }
+
+/* ---------- La entrega empieza con el primer corte ---------- */
+.case-aserradero .as-work { padding-block: clamp(70px, 6.25vw, 90px) clamp(56px, 6.25vw, 90px); }
+.portfolio .as-work h2 { max-width: 928px; }
+.case-aserradero .as-work .pc-work-shots { margin-top: 40px; }
+.case-aserradero .as-work figure > .as-shot { margin-top: 13px; aspect-ratio: 634 / 423; }
+
+/* ---------- Calendario: título a la izquierda, texto a la derecha ---------- */
+.as-calendar {
+  display: grid; grid-template-columns: minmax(0, 620fr) minmax(0, 608fr); column-gap: 68px; align-items: end;
+  padding-block: 58px 90px;
+}
+.portfolio .as-calendar h2 { max-width: 620px; }
+.as-calendar .as-text { max-width: 608px; margin-top: 0; padding-bottom: 6px; }
+.as-calendar-shot { grid-column: 1 / -1; margin-top: 48px; border-radius: 10px; aspect-ratio: 1296 / 810; }
+
+/* ---------- Qué se puede cargar hoy: fondo de olas, como el cierre ---------- */
+.as-load {
+  color: var(--paper);
+  background: linear-gradient(rgb(15 23 42 / 72%), rgb(15 23 42 / 72%)), url("/VideoBackground.web.v1.poster.webp") center / cover, var(--ink);
+}
+.as-load .wrap { padding-block: 58px 90px; }
+.as-load .as-text { max-width: 826px; }
+.as-load figure { margin-top: 40px; }
+.as-load figcaption { font-size: clamp(.9375rem, 1.25vw, 1.125rem); font-weight: 500; line-height: 1.2; }
+.as-load .as-shot { margin-top: 13px; border-color: transparent; aspect-ratio: 1296 / 762; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 800px) {
+  .case-aserradero .pc-capture { border-radius: 0; }
+  .case-aserradero .pc-capture img { position: static; left: auto; width: 100%; }
+
+  .as-text { margin-top: 18px; line-height: 1.38; }
+  .as-shot, .as-calendar-shot, .as-sheet { border-radius: 6px; }
+
+  .as-before { padding-top: 77px; }
+  .as-pile { aspect-ratio: 346 / 237; margin-top: 32px; }
+  .as-sheet { width: 83.82%; }
+  .as-sheet:nth-child(2) { left: 8.09%; top: 12.66%; }
+  .as-sheet:nth-child(3) { left: 16.18%; top: 25.32%; }
+
+  .case-aserradero .as-work { padding-block: 80px 48px; }
+  .case-aserradero .as-work .pc-work-shots { margin-top: 28px; }
+  .case-aserradero .as-work figure > .as-shot { margin-top: 9px; aspect-ratio: 346 / 231; }
+
+  .as-calendar { display: block; padding-block: 32px 48px; }
+  .as-calendar .as-text { margin-top: 18px; padding-bottom: 0; }
+  .as-calendar-shot { margin-top: 28px; border-radius: 6px; aspect-ratio: 346 / 216; }
+
+  .as-load { background-image: linear-gradient(rgb(15 23 42 / 72%), rgb(15 23 42 / 72%)), url("/VideoBackground.mobile.v1.poster.webp"); }
+  .as-load .wrap { padding-block: 32px 48px; }
+  .as-load figure { margin-top: 33px; }
+  .as-load .as-shot { margin-top: 9px; aspect-ratio: 346 / 203; }
+}

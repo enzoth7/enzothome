@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/src/constants/seo";
+import { caseStudies } from "@/src/data/case-studies";
 
 const LAST_CONTENT_UPDATE = new Date("2026-09-24T00:00:00.000Z");
 
@@ -14,14 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/services`,
-      lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",
       priority: 0.9,
-      images: [
-        `${SITE_URL}/se%C3%B1ales/a.jpg`,
-        `${SITE_URL}/se%C3%B1ales/b.png`,
-        `${SITE_URL}/se%C3%B1ales/c.png`,
-      ],
+      images: [`${SITE_URL}/projects/casos/servicios-trabajo.webp`],
     },
     {
       url: `${SITE_URL}/services/sistemas-internos`,
@@ -46,20 +42,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/projects`,
-      lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",
       priority: 0.9,
-      images: [
-        `${SITE_URL}/projects/ProjectC.png`,
-        `${SITE_URL}/projects/ProjectBB.png`,
-        `${SITE_URL}/projects/ProjectB.png`,
-        `${SITE_URL}/projects/ProjectAA.png`,
-        `${SITE_URL}/projects/ProjectA.png`,
-      ],
+      images: caseStudies.flatMap(study => study.cover ? [SITE_URL + study.cover.src] : []),
     },
+    ...caseStudies.map(study => ({
+      url: `${SITE_URL}/projects/${study.slug}`,
+      ...(study.cover && { images: [study.cover, ...(study.strips ?? []).map(strip => strip.image)].map(image => SITE_URL + image.src) }),
+    })),
     {
       url: `${SITE_URL}/about-me`,
-      lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",
       priority: 0.7,
       images: [`${SITE_URL}/1_ext.webp`],

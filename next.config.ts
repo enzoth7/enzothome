@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Link corto para la bio de Instagram: marca la visita como llegada desde Instagram.
+        source: "/ig",
+        destination: "/?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+        permanent: false,
+      },
+      {
         source: "/project",
         destination: "/projects",
         permanent: true,
@@ -25,12 +31,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/casos/pearl-connexions",
-        destination: "/projects#pearl-connexions",
+        destination: "/projects/pearl-connexions",
         permanent: true,
       },
       {
         source: "/casos/operacion-centralizada",
-        destination: "/projects#operacion-centralizada",
+        destination: "/projects/matearte",
         permanent: true,
       },
       {

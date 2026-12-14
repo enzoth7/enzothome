@@ -1,0 +1,26 @@
+/* Consulta a los datos del negocio con IA (componente "Consultas con IA mediante MCP" en Figma), compartido por los casos. */
+.case-chat .wrap {
+  display: grid; grid-template-columns: minmax(0, 513fr) minmax(0, 731fr); column-gap: 52px; align-items: start;
+  padding-block: 80px 77px; border-top: 1px solid rgb(15 23 42 / 19%);
+}
+.case-chat-copy { padding-top: 23px; }
+.portfolio .case-chat h2 { max-width: 513px; font-size: clamp(2.1875rem, 3.82vw, 3.4375rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.04; text-wrap: wrap; }
+.case-chat-text { max-width: 490px; margin-top: 36px; font-size: clamp(1.0625rem, 1.46vw, 1.3125rem); line-height: 1.37; }
+.case-chat-card {
+  min-height: 323px; padding: 36px 34px; border-radius: 6px; color: var(--paper);
+  background: linear-gradient(rgb(15 23 42 / 72%), rgb(15 23 42 / 72%)), url("/VideoBackground.web.v1.poster.webp") center / cover, var(--ink);
+}
+.case-chat-question { max-width: 646px; font-size: clamp(1.5625rem, 2.5vw, 2.25rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.12; }
+.case-chat-answer { max-width: 635px; margin-top: 58px; font-size: clamp(1rem, 1.39vw, 1.25rem); line-height: 1.35; }
+
+@media (max-width: 800px) {
+  .case-chat .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 0 45px; }
+  .case-chat-copy { padding-top: 46px; }
+  .case-chat-text { margin-top: 28px; }
+  .case-chat-card {
+    min-height: 262px; margin-top: 38px; padding: 25px 18px;
+    background: linear-gradient(rgb(15 23 42 / 72%), rgb(15 23 42 / 72%)), url("/VideoBackground.mobile.v1.poster.webp") center / cover, var(--ink);
+  }
+  .case-chat-question { letter-spacing: 0; }
+  .case-chat-answer { margin-top: 46px; }
+}

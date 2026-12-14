@@ -1,0 +1,21 @@
+/* Final de los casos (CaseNext): banda de olas hacia el siguiente caso y cierre con el botón de contacto. */
+.case-next {
+  position: relative; display: block; overflow: hidden; color: var(--paper);
+  background: var(--ink) url("/VideoBackground.web.v1.poster.webp") center / cover;
+}
+.case-next video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.case-next::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(15 23 42 / 70%), rgb(15 23 42 / 84%)); }
+.case-next .wrap { position: relative; z-index: 1; display: flex; align-items: center; gap: 24px; min-height: 220px; }
+.case-next img { flex: none; width: 80px; height: 80px; border-radius: 20px; }
+.case-next strong { font-size: clamp(2rem, 4.44vw, 4rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+
+.case-close { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 90px 101px; }
+.portfolio .case-close h2 { font-size: clamp(2.5rem, 4.44vw, 4rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+.case-close .home-button { flex: none; min-width: 206px; }
+
+@media (max-width: 800px) {
+  .case-next { background-image: url("/VideoBackground.mobile.v1.poster.webp"); }
+  .case-next .wrap { min-height: 164px; }
+  .case-next img { width: 56px; height: 56px; }
+  .case-close { flex-direction: column; align-items: flex-start; gap: 51px; padding-block: 70px; }
+}

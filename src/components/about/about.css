@@ -1,0 +1,74 @@
+/* Sobre mí v3. Medidas tomadas del frame "Sobre mí · Desktop" de Figma (1440 px). */
+.about-opening { display: grid; grid-template-columns: minmax(0, 608fr) minmax(0, 626fr); gap: clamp(2rem, 5.5vw, 5rem); align-items: center; padding-block: clamp(1.5rem, 4.2vw, 3.75rem) clamp(4rem, 7vw, 6.5rem); }
+.about-opening figure { aspect-ratio: 608 / 760; overflow: hidden; border-radius: 28px; }
+.about-opening figure img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.portfolio .about-opening h1 { font-size: clamp(2.9rem, 6.67vw, 6rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.04; text-align: center; }
+.portfolio .about-opening h1 em { display: block; font-size: 1.875em; line-height: .9; }
+.about-opening p { margin-top: clamp(2.1rem, 4vw, 3.5rem); font-size: clamp(1.06rem, 1.39vw, 1.25rem); line-height: 1.6; color: rgb(15 23 42 / 72%); }
+
+.about-statement {
+  padding-block: clamp(4.5rem, 10.4vw, 9.4rem); color: rgb(250 249 246 / 48%); text-align: center;
+  background: linear-gradient(rgb(15 23 42 / 70%), rgb(15 23 42 / 84%)), url('/VideoBackground.web.v1.poster.webp') center / cover #0f172a;
+}
+.about-statement p { font-size: clamp(1.75rem, 4.45vw, 4rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.14; text-wrap: balance; }
+.about-statement strong { color: var(--paper); font-weight: inherit; }
+
+.about-path { padding-block: clamp(4.5rem, 9vw, 8.1rem) clamp(4rem, 7vw, 6.5rem); }
+.about-path h2 { font-size: clamp(2.3rem, 4.17vw, 3.75rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.02; text-align: center; }
+.about-path ol { position: relative; display: grid; gap: 28px; margin-top: clamp(2.5rem, 4.8vw, 4.3rem); }
+.about-path ol::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: rgb(15 23 42 / 12%); }
+.about-path li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 96px; }
+.about-path li::before { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px var(--paper); transform: translate(-50%, -50%); }
+.path-years { justify-self: end; font-size: clamp(2rem, 3.9vw, 3.5rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: rgb(15 23 42 / 50%); white-space: nowrap; }
+.path-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; width: min(100%, 502px); min-height: 110px; padding: 26px 24px 24px 22px;
+  border: 1px solid rgb(15 23 42 / 12%); border-radius: 20px; background: var(--paper); box-shadow: 0 18px 20px rgb(15 23 42 / 6%);
+}
+.about-path li.flip .path-years { order: 2; justify-self: start; }
+.about-path li.flip .path-card { order: 1; justify-self: end; }
+.path-logos img { display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.path-logos.wide img { width: 77px; }
+.path-logos.several { display: grid; grid-template-columns: 44px 44px; justify-items: center; gap: 3px 6px; }
+.path-logos.several img:first-child { grid-column: 1 / -1; }
+.path-card h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.path-card p { margin-top: .4rem; line-height: 1.5; color: rgb(15 23 42 / 72%); }
+
+/* Aparición al bajar: solo se activa cuando el script agrega .reveal-ready, así sin JS todo se ve. */
+.about-path ol.reveal-ready::before { transform: scaleY(0); transform-origin: top; animation: path-line 1.6s cubic-bezier(.22, 1, .36, 1) .1s forwards; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+.about-path ol.reveal-ready li::before { transform: translate(-50%, -50%) scale(0); transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1) 120ms; }
+.about-path ol.reveal-ready li.revealed::before { transform: translate(-50%, -50%) scale(1); }
+.about-path ol.reveal-ready .path-years, .about-path ol.reveal-ready .path-card { opacity: 0; transition: opacity 600ms ease, transform 700ms cubic-bezier(.22, 1, .36, 1); }
+.about-path ol.reveal-ready .path-years { transform: translateX(-28px); }
+.about-path ol.reveal-ready .path-card { transform: translateX(28px); transition-delay: 90ms; }
+.about-path ol.reveal-ready li.flip .path-years { transform: translateX(28px); }
+.about-path ol.reveal-ready li.flip .path-card { transform: translateX(-28px); }
+.about-path ol.reveal-ready li.revealed .path-years, .about-path ol.reveal-ready li.revealed .path-card { opacity: 1; transform: none; }
+@keyframes path-line { to { transform: scaleY(1); } }
+
+.about-gallery { padding-block: clamp(3.5rem, 8.3vw, 7.5rem); background: var(--black); }
+.about-gallery .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 22.9vw, 330px); gap: 16px; }
+.about-gallery img { width: 100%; height: 100%; border-radius: 20px; object-fit: cover; }
+.about-gallery img:nth-child(1) { grid-row: span 2; }
+.about-gallery img:nth-child(2) { grid-column: span 2; }
+
+.about-closing { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(3.5rem, 6.25vw, 5.6rem); }
+.about-closing h2 { flex: 0 1 847px; font-size: clamp(2.4rem, 4.45vw, 4rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; text-align: center; }
+.about-closing .home-button { min-width: 205px; }
+
+@media (max-width: 800px) {
+  .about-opening { grid-template-columns: minmax(0, 1fr); }
+  .about-opening figure { aspect-ratio: 1 / 1.1; }
+  .portfolio .about-opening h1 { text-align: left; }
+  .about-path h2 { text-align: left; }
+  .about-path ol { gap: 1.75rem; padding-left: 1.75rem; }
+  .about-path ol::before { inset: .5rem auto .5rem 7px; }
+  .about-path li { grid-template-columns: minmax(0, 1fr); row-gap: .6rem; }
+  .about-path li::before { left: calc(-1.75rem + 7.5px); top: 1.3rem; box-shadow: 0 0 0 5px var(--paper); }
+  .path-years, .about-path li.flip .path-years { order: 0; justify-self: start; }
+  .path-card, .about-path li.flip .path-card { order: 1; justify-self: stretch; width: auto; padding: 20px 18px; }
+  .about-path ol.reveal-ready .path-years, .about-path ol.reveal-ready li.flip .path-years,
+  .about-path ol.reveal-ready .path-card, .about-path ol.reveal-ready li.flip .path-card { transform: translateY(18px); }
+  .about-gallery .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 44vw; grid-auto-flow: dense; gap: 12px; }
+  .about-closing { flex-direction: column; align-items: flex-start; }
+  .about-closing h2 { flex: none; text-align: left; }
+}

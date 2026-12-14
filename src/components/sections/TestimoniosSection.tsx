@@ -2,12 +2,13 @@
 
 import ReviewsCarousel, { Review } from "@/src/components/ui/reviews-carousel";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { caseReviews } from "@/src/data/case-reviews";
 
 type LocalizedReview = Omit<Review, "country"> & {
   country: { en: string; es: string };
 };
 
-const REVIEW_DATA: LocalizedReview[] = [
+export const REVIEW_DATA: LocalizedReview[] = [
   {
     id: "cristian-payret",
     author: "Cristian Payret",
@@ -34,24 +35,24 @@ const REVIEW_DATA: LocalizedReview[] = [
   },
   {
     id: "pearl-connexions",
-    author: "Joel Samuel",
+    author: caseReviews.pearl.author,
     company: "Pearl Connexions",
     country: { es: "UK", en: "UK" },
     countryCode: "GB",
     role: "Director",
-    body: "We are changing and improving all our organization thanks to Enzo. I'm really happy with the work he did for us.",
+    body: caseReviews.pearl.quote,
     link: "https://www.pearlconnexions.com/",
     profileImage: "/testimonials/noimage.avif",
     companyLogo: "/testimonials/PearlConnexions.png",
   },
   {
     id: "matearte",
-    author: "Richard Ortiz",
+    author: caseReviews.matearte.author,
     company: "MateArte",
     country: { es: "Uruguay", en: "Uruguay" },
     countryCode: "UY",
     role: "Director",
-    body: "Está impecable lo que empezamos. La verdad estoy muy feliz de trabajar con Enzo, ya que hemos mejorado en todo sentido la empresa con él.",
+    body: caseReviews.matearte.quote,
     link: "https://www.instagram.com/matearteuruguay/",
     profileImage: "/testimonials/Richard Ortiz.jpg",
     companyLogo: "/testimonials/MateArte.jpg",

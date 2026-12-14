@@ -5,13 +5,32 @@ type EmailTemplateProps = {
   company: string;
   email: string;
   challenge: string;
+  origin?: {
+    source: string;
+    medium: string;
+    campaign: string;
+    landing: string;
+    firstSeen: string;
+  } | null;
 };
+
+function describeOrigin(origin: NonNullable<EmailTemplateProps["origin"]>) {
+  const parts = [origin.source, origin.medium, origin.campaign].filter(Boolean).join(" · ");
+  const date = origin.firstSeen ? new Date(origin.firstSeen) : null;
+  const when = date && !Number.isNaN(date.getTime())
+    ? date.toLocaleDateString("es-UY", { day: "numeric", month: "short", timeZone: "America/Montevideo" })
+    : "";
+  return [parts, origin.landing ? `entró por ${origin.landing}` : "", when ? `primera visita ${when}` : ""]
+    .filter(Boolean)
+    .join(" — ");
+}
 
 export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
   name,
   company,
   email,
   challenge,
+  origin,
 }) => (
   <div
     style={{
@@ -38,6 +57,12 @@ export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
         <tr>
           <td style={{ borderTop: "1px solid #0F172A", fontWeight: 700, padding: "14px 0" }}>Email</td>
           <td style={{ borderTop: "1px solid #0F172A", padding: "14px 0" }}>{email}</td>
+        </tr>
+        <tr>
+          <td style={{ borderTop: "1px solid #0F172A", fontWeight: 700, padding: "14px 0" }}>Llegó desde</td>
+          <td style={{ borderTop: "1px solid #0F172A", padding: "14px 0" }}>
+            {origin ? describeOrigin(origin) : "Sin dato"}
+          </td>
         </tr>
       </tbody>
     </table>

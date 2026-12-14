@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { trackEvent } from "@/src/lib/analytics";
+import { getAttribution } from "@/src/lib/attribution";
 import SiteFooter from "@/src/components/sections/SiteFooter";
 
 type FormState = "idle" | "sending" | "success" | "error";
@@ -68,18 +69,19 @@ export default function ContactoSection() {
     }
 
     setStatus("sending");
+    const origin = getAttribution();
     try {
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, origin }),
       });
 
       if (!response.ok) throw new Error("Request failed");
       setStatus("success");
       setValues(INITIAL_VALUES);
       setHasStarted(false);
-      trackEvent("contact_form_submit", { location: "contact_section" });
+      trackEvent("contact_form_submit", { location: "contact_section", source: origin?.source || "desconocido" });
     } catch {
       setStatus("error");
     }

@@ -1,0 +1,146 @@
+/* Caso MateArte. Medidas tomadas de Figma: "Caso · MateArte — Desktop 1440" y "Mobile 390". */
+
+/* ---------- Portada ---------- */
+.ma-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 110px; }
+.ma-logo { width: 76px; height: 76px; border-radius: 20px; }
+.ma-client { margin-top: 14px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.portfolio .ma-hero h1 {
+  margin-top: 14px; max-width: 1185px;
+  font-size: clamp(2.875rem, 6.67vw, 6rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.272;
+}
+.ma-lead { margin-top: 21px; max-width: 700px; font-size: clamp(1.125rem, 1.53vw, 1.375rem); line-height: 1.5; color: rgb(15 23 42 / 66%); }
+.ma-window {
+  width: min(100%, 1240px); margin-top: clamp(50px, 5.56vw, 80px); overflow: hidden; border-radius: 22px;
+  background: var(--black); box-shadow: 0 50px 120px rgb(15 23 42 / 28%);
+}
+.ma-window-bar {
+  height: 46px;
+  background:
+    radial-gradient(circle at 24px 23px, rgb(250 249 246 / 30%) 6px, transparent 6.5px),
+    radial-gradient(circle at 44px 23px, rgb(250 249 246 / 30%) 6px, transparent 6.5px),
+    radial-gradient(circle at 64px 23px, rgb(250 249 246 / 30%) 6px, transparent 6.5px),
+    var(--ink);
+}
+.ma-window video { display: block; width: 100%; aspect-ratio: 1240 / 640; object-fit: cover; object-position: left top; }
+
+/* ---------- Antes y después, qué construimos ---------- */
+.ma-block { margin-top: clamp(90px, 9.72vw, 140px); }
+.ma-block:last-of-type { padding-bottom: 0; }
+.portfolio .ma-title { text-align: center; font-size: clamp(2.375rem, 4.17vw, 3.75rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.02; }
+
+.ma-compare {
+  --split: 50%;
+  position: relative; display: grid; grid-template-columns: var(--split) minmax(0, 1fr);
+  width: min(100%, 1240px); aspect-ratio: 1240 / 560; margin: 48px auto 0; overflow: hidden; border-radius: 24px; background: var(--paper);
+}
+.ma-compare figure { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.ma-compare-before img { object-fit: cover; object-position: 50% 44%; }
+.ma-compare-after { border-left: 2px solid var(--paper); }
+.ma-compare-after img { object-fit: cover; object-position: 0 0; }
+.ma-compare-handle {
+  position: absolute; top: 50%; left: calc(var(--split) + 1px); translate: -50% -50%;
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--paper); filter: drop-shadow(0 10px 15px rgb(15 23 42 / 30%));
+  cursor: ew-resize; touch-action: none; user-select: none;
+}
+.ma-compare-handle img { width: 26px; height: 26px; pointer-events: none; }
+.ma-compare-range {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.ma-compare:has(.ma-compare-range:focus-visible) .ma-compare-handle { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.ma-built { padding-bottom: clamp(90px, 9.72vw, 140px); }
+.ma-built ul {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px;
+  max-width: 1240px; margin: 56px auto 0; padding: 0; list-style: none;
+}
+.ma-built li { padding-top: 26px; border-top: 2px solid var(--ink); text-align: center; }
+.ma-built li img { display: block; width: 30px; height: 30px; }
+.ma-built h3 { margin-top: 22px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.ma-built li div { margin-top: 10px; font-size: 16px; line-height: 1.55; color: rgb(15 23 42 / 66%); }
+
+/* ---------- Testimonio ---------- */
+.ma-review { background: var(--black); color: var(--paper); padding-block: clamp(90px, 10.4vw, 150px); }
+.ma-quote { display: block; width: 44px; height: 44px; }
+.ma-review blockquote {
+  max-width: 1154px; margin-top: 30px;
+  font-size: clamp(1.875rem, 3.89vw, 3.5rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.18;
+}
+.ma-review figcaption { display: flex; align-items: center; gap: 12px; margin-top: 21px; font-size: 15px; line-height: 1.25; }
+.ma-review figcaption img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.ma-review strong { display: block; font-weight: 600; }
+.ma-review figcaption div div { font-size: 14px; color: rgb(250 249 246 / 72%); }
+
+/* ---------- Tienda: composición anotada ----------
+   Todo se mide en píxeles de Figma (--x, --y, --w) y se escala con el ancho: así las notas
+   y los trazos quedan sobre la parte de la captura que señalan. */
+.ma-store { background: var(--black); overflow-x: clip; }
+.ma-store-canvas {
+  --u: calc(100cqw / 1440);
+  position: relative; container-type: inline-size;
+  width: min(100%, 1440px); aspect-ratio: 1440 / 4183; margin-inline: auto;
+}
+.ma-store-canvas > * {
+  position: absolute;
+  left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u));
+}
+.ma-store-canvas > .ma-store-paper {
+  top: 0; left: 50%; width: 100vw; height: calc(796 * var(--u)); translate: -50% 0; background: var(--paper);
+}
+.portfolio .ma-store-head h2 { font-size: calc(60 * var(--u)); font-weight: 700; letter-spacing: -.05em; line-height: 1.02; text-wrap: wrap; }
+.ma-store-lead { margin-top: calc(21.4 * var(--u)); font-size: max(15px, calc(20 * var(--u))); line-height: 1.55; color: rgb(15 23 42 / 66%); }
+.ma-store-link {
+  display: inline-block; margin-top: calc(20.9 * var(--u)); padding-bottom: 2px; border-bottom: 1px solid currentColor;
+  font-size: max(14px, calc(16 * var(--u))); font-weight: 600; line-height: 1.3;
+}
+.ma-shot { display: block; }
+.ma-shot img { display: block; width: 100%; height: auto; }
+.ma-mark { height: auto; pointer-events: none; }
+.ma-note { color: var(--paper); white-space: nowrap; rotate: var(--r, 0deg); pointer-events: none; }
+.ma-note.dark { color: var(--black); }
+.ma-note-title { font: 400 calc(58 * var(--u)) / 1.207 var(--portfolio-script), cursive; }
+.ma-note-text {
+  margin-top: calc(3 * var(--u)); color: rgb(250 249 246 / 90%);
+  font-family: var(--ma-italic), var(--font-plex-sans), sans-serif; font-size: calc(24 * var(--u)); font-style: italic; line-height: 1.333;
+}
+.ma-note.dark .ma-note-text { color: rgb(17 17 17 / 90%); }
+.ma-store .only-mob { display: none; }
+
+
+/* ---------- Celular ---------- */
+@media (max-width: 800px) {
+  .ma-hero { padding-top: 54px; }
+  .portfolio .ma-hero h1 { margin-top: 37px; line-height: .98; }
+  .ma-lead { margin-top: 46px; }
+  .ma-window { width: 92%; }
+  .ma-window video { aspect-ratio: 318 / 300; }
+
+  .ma-compare {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--split) minmax(0, 1fr);
+    width: 87%; aspect-ratio: 302 / 520; border-radius: 0;
+  }
+  .ma-compare-after { border-left: 0; border-top: 2px solid var(--paper); }
+  .ma-compare-handle { top: calc(var(--split) + 1px); left: 50%; cursor: ns-resize; }
+  .ma-built ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 87%; }
+
+  .ma-review blockquote { margin-top: 30px; }
+  .ma-review figcaption { margin-top: 22px; }
+
+  .ma-store-canvas { --u: calc(100cqw / 390); width: min(100%, 560px); aspect-ratio: 390 / 2677; }
+  .ma-store-canvas > * { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
+  .ma-store-canvas > .ma-store-paper { height: calc(429.5 * var(--u)); }
+  .portfolio .ma-store-head h2 { font-size: calc(41 * var(--u)); font-weight: 600; letter-spacing: -.04em; line-height: 1.04; }
+  .ma-store-lead { margin-top: calc(20 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.35; color: var(--ink); }
+  .ma-store-link { margin-top: calc(40 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 500; }
+  .ma-store .only-desk { display: none; }
+  .ma-store .only-mob { display: block; }
+  .ma-note-mobile { white-space: normal; }
+  .ma-note-mobile .ma-note-title { font-size: calc(27 * var(--u)); line-height: 1; }
+  .ma-note-mobile .ma-note-text {
+    margin-top: calc(6 * var(--u)); color: var(--paper);
+    font-family: var(--font-plex-sans), sans-serif; font-size: calc(13 * var(--u)); font-style: normal; line-height: 1.23;
+  }
+
+
+}

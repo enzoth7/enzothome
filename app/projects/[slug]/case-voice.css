@@ -1,0 +1,63 @@
+/* "Vende como vos" y el tablero de lógica del caso del asistente de WhatsApp (Figma, página Propuesta v3). */
+.case-voice {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(2.5rem, 5.5vw, 4.5rem); align-items: start;
+  padding-block: clamp(4rem, 7vw, 7rem); margin-top: clamp(2rem, 4vw, 4rem); border-top: 1px solid var(--rule);
+}
+.portfolio .case-voice h2 { font-size: clamp(2.25rem, 4.5vw, 4.35rem); font-weight: 600; letter-spacing: -.055em; line-height: 1.04; }
+.case-voice-text { margin-top: 1.75rem; max-width: 34ch; font-size: clamp(1.08rem, 1.55vw, 1.45rem); line-height: 1.45; }
+.case-voice ul { margin-top: 2.25rem; max-width: 36ch; border-top: 1px solid var(--rule); }
+.case-voice li { padding-block: .9rem; border-bottom: 1px solid var(--rule); font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 500; line-height: 1.4; }
+
+.case-voice-chat { border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: rgb(15 23 42 / 4%); }
+.case-voice-chat figcaption {
+  display: flex; align-items: center; gap: .75rem; padding: .9rem 1.25rem;
+  background: var(--paper); border-bottom: 1px solid var(--rule); line-height: 1.25;
+}
+.case-voice-avatar {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%;
+  background: var(--ink); color: var(--paper); font-size: .85rem; font-weight: 600;
+}
+.case-voice-status { font-size: .85rem; opacity: .6; }
+.case-voice-chat ol { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem clamp(1rem, 2.2vw, 1.75rem) 1.75rem; }
+.case-voice-chat li {
+  max-width: min(400px, 85%); padding: .55rem .8rem .4rem; border-radius: 10px;
+  font-size: 1rem; line-height: 1.4;
+}
+.case-voice-chat li.client { align-self: flex-start; background: var(--paper); border: 1px solid var(--rule); }
+.case-voice-chat li.assistant { align-self: flex-end; background: var(--ink); color: var(--paper); }
+.case-voice-chat li.client + li.assistant, .case-voice-chat li.assistant + li.client { margin-top: .5rem; }
+.case-voice-chat time { display: block; margin-top: .15rem; text-align: right; font-size: .7rem; opacity: .6; }
+
+/* Va dentro de .case-strips: se pisan sus reglas de grilla, leyenda e imagen. */
+.case-strips > .case-logic-text { display: block; margin-top: 1.5rem; max-width: 52ch; font-size: clamp(1.08rem, 1.55vw, 1.45rem); line-height: 1.45; }
+.case-logic { position: relative; margin-top: 2.5rem; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.case-strips .case-logic figcaption { max-width: none; padding: 1rem 1.5rem; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+.case-logic figcaption strong { font-weight: 600; margin-right: .4rem; }
+.case-logic a { display: block; cursor: zoom-in; }
+.case-strips .case-logic img { display: block; width: 100%; height: auto; border: 0; }
+.case-logic-note {
+  position: absolute; inset: auto 0 0; padding: 7rem 1.5rem 1.5rem; text-align: center;
+  font-size: clamp(1rem, 1.3vw, 1.15rem); font-weight: 500; pointer-events: none;
+  background: linear-gradient(rgb(250 249 246 / 0%), var(--paper) 62%);
+}
+.case-strips .case-logic + div { margin-top: clamp(3.5rem, 7vw, 6rem); }
+
+/* "De qué anuncio viene cada venta" con la charla del CRM: texto y Origen a la izquierda, la charla a la derecha. */
+.case-chapter.with-team-chat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 7%; align-items: start; }
+.case-chapter.with-team-chat h2 { grid-column: 1 / -1; align-self: start; max-width: 22ch; }
+.case-chapter.with-team-chat > p { grid-column: 1; grid-row: 2; margin-top: 0; }
+.case-chapter.with-team-chat > figure:not(.case-team-chat) { grid-column: 1; grid-row: 3; }
+.case-chapter.with-team-chat > figure:not(.case-team-chat) img { max-height: none; width: 100%; }
+.case-chapter .case-team-chat { grid-column: 2; grid-row: 2 / 4; }
+.case-chapter .case-team-chat figcaption { margin: 0 0 .75rem; font-size: 1.05rem; font-weight: 500; }
+.case-team-chat a { display: block; cursor: zoom-in; }
+.case-chapter .case-team-chat img { display: block; max-height: none; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 7px; }
+
+@media (max-width: 800px) {
+  .case-chapter.with-team-chat { grid-template-columns: minmax(0, 1fr); }
+  .case-chapter.with-team-chat > p, .case-chapter.with-team-chat > figure:not(.case-team-chat), .case-chapter .case-team-chat { grid-column: 1; grid-row: auto; }
+  .case-voice { grid-template-columns: minmax(0, 1fr); }
+  .case-voice-chat li { max-width: 88%; }
+  .case-strips .case-logic figcaption { padding: .85rem 1rem; }
+  .case-logic-note { position: static; padding: 1rem; background: var(--paper); border-top: 1px solid var(--rule); }
+}

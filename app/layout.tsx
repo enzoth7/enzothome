@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import { cookies, headers } from "next/headers";
 import ScrollReveal from "@/components/ScrollReveal";
+import AttributionCapture from "@/components/AttributionCapture";
 import { LanguageProvider } from "@/src/context/LanguageContext";
-import { languageForRequest, type SiteLanguage } from "@/src/lib/site-language";
+import { requestSiteLanguage } from "@/src/lib/request-site-language";
 import { INSTAGRAM_URL, SITE_URL } from "@/src/constants/seo";
 import "./globals.css";
 
@@ -13,7 +13,7 @@ import "./globals.css";
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const SEO_DESCRIPTION =
@@ -87,11 +87,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [requestHeaders, requestCookies] = await Promise.all([headers(), cookies()]);
-  const savedLanguage = requestCookies.get("language")?.value;
-  const initialLanguage: SiteLanguage = savedLanguage === "es" || savedLanguage === "en"
-    ? savedLanguage
-    : languageForRequest(requestHeaders.get("x-vercel-ip-country"), requestHeaders.get("accept-language"));
+  const initialLanguage = await requestSiteLanguage();
 
   return (
     <html lang={initialLanguage}>
@@ -120,6 +116,7 @@ export default async function RootLayout({
         </a>
         <LanguageProvider initialLanguage={initialLanguage}>{children}</LanguageProvider>
         <ScrollReveal />
+        <AttributionCapture />
         <Analytics />
         <script
           type="application/ld+json"

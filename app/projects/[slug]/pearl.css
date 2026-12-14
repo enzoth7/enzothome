@@ -1,0 +1,98 @@
+/* Caso Pearl Connexions. Medidas tomadas de Figma: "Caso, Pearl Connexions — Desktop 1440" y "Mobile 390". */
+
+/* ---------- Portada ---------- */
+.pc-hero { padding-top: 30px; }
+.pc-back { display: inline-block; font-size: 17px; font-weight: 500; line-height: 1.2; text-decoration: underline; text-underline-offset: .2em; }
+.portfolio .pc-hero h1 {
+  max-width: 1070px; margin: 52px auto 0; text-align: center; text-wrap: wrap;
+  font-size: clamp(2.9375rem, 6.04vw, 5.4375rem); font-weight: 600; letter-spacing: -.044em; line-height: 1.035;
+}
+.pc-lead { max-width: 700px; margin: 34px auto 0; text-align: center; font-size: clamp(1.0625rem, 1.6vw, 1.4375rem); line-height: 1.478; }
+.pc-frame { margin-top: clamp(50px, 5.2vw, 75px); padding: clamp(24px, 3.06vw, 44px); border-radius: 10px; background: rgb(15 23 42 / 6%); }
+.pc-capture { position: relative; display: block; overflow: hidden; aspect-ratio: 1208 / 458; background: var(--paper); }
+.pc-capture img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- El trabajo empieza después de la revisión ---------- */
+.pc-work { padding-block: clamp(90px, 10.28vw, 148px) clamp(56px, 5.2vw, 75px); }
+.portfolio .pc-work h2 {
+  max-width: 880px; text-wrap: wrap;
+  font-size: clamp(2rem, 3.75vw, 3.375rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.08;
+}
+.pc-work-text { max-width: 826px; margin-top: 24px; font-size: clamp(1.0625rem, 1.53vw, 1.375rem); line-height: 1.38; }
+.pc-work-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+.pc-work figcaption { font-size: clamp(.9375rem, 1.25vw, 1.125rem); font-weight: 500; line-height: 1.2; }
+.pc-work figure > a { position: relative; display: block; overflow: hidden; margin-top: 13px; aspect-ratio: 634 / 325; background: var(--paper); }
+.pc-work figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Testimonio ---------- */
+.pc-review { background: var(--black); color: var(--paper); padding-block: 75px 79px; }
+.pc-quote { display: block; width: 44px; height: 44px; }
+.pc-review blockquote {
+  max-width: 1110px; margin-top: 28px;
+  font-size: clamp(1.75rem, 3.61vw, 3.25rem); font-weight: 400; letter-spacing: -.043em; line-height: 1.21;
+}
+.pc-review figcaption { display: flex; align-items: center; gap: 12px; margin-top: 35px; font-size: clamp(.875rem, 1.18vw, 1.0625rem); line-height: 1.29; }
+.pc-review figcaption img { width: 44px; height: 44px; border-radius: 50%; }
+.pc-review strong { display: block; font-weight: 500; }
+
+/* ---------- Tirilla web: composición anotada ----------
+   Todo se mide en píxeles de Figma (--x, --y, --w) y se escala con el ancho: así las notas
+   y los trazos quedan sobre la parte de la captura que señalan. */
+.pc-web { background: var(--black); overflow-x: clip; }
+.pc-web-canvas {
+  --u: calc(100cqw / 1440);
+  position: relative; container-type: inline-size;
+  width: min(100%, 1440px); aspect-ratio: 1440 / 3419; margin-inline: auto;
+}
+.pc-web-canvas > * {
+  position: absolute;
+  left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u));
+}
+.pc-web-canvas > .pc-web-paper {
+  top: 0; left: 50%; width: 100vw; height: calc(656 * var(--u)); translate: -50% 0; background: var(--paper);
+}
+.portfolio .pc-web-head h2 { font-size: calc(74 * var(--u)); font-weight: 600; letter-spacing: -.04em; line-height: 1.04; text-wrap: wrap; }
+.pc-web-lead { width: calc(535 * var(--u)); margin-top: calc(52 * var(--u)); font-size: max(15px, calc(24 * var(--u))); line-height: 1.38; }
+.pc-web-shot { display: block; }
+.pc-web-shot img { display: block; width: 100%; height: auto; }
+.pc-mark { height: auto; pointer-events: none; }
+.pc-note { color: var(--paper); pointer-events: none; }
+.pc-note.dark { color: var(--ink); }
+.pc-note-title { font: 400 calc(52 * var(--u)) / 1 var(--portfolio-script), cursive; }
+.pc-note-text { margin-top: calc(10 * var(--u)); font-size: calc(19 * var(--u)); line-height: 1.23; }
+.pc-web .only-mob { display: none; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 800px) {
+  .pc-hero { padding-top: 12px; }
+  .pc-back { font-size: 15px; }
+  .portfolio .pc-hero h1 { max-width: 348px; margin-top: 43px; line-height: 1.04; }
+  .pc-lead { max-width: 340px; margin-top: 24px; line-height: 1.47; }
+  .pc-frame { margin-top: 18px; padding: 14px; border-radius: 6px; }
+  .pc-capture { aspect-ratio: 318 / 190; }
+  /* En el celular la captura se ve más grande y recortada, como en Figma. */
+  .pc-capture img { position: absolute; top: 0; left: -4.4%; width: 130.82%; max-width: none; height: auto; object-fit: initial; }
+
+  .pc-work { padding-block: 77px 49px; }
+  .pc-work-text { margin-top: 19px; }
+  .pc-work-shots { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 28px; }
+  .pc-work figure > a { margin-top: 9px; aspect-ratio: 346 / 193; }
+  .pc-work figure img { position: absolute; top: 0; max-width: none; height: auto; object-fit: initial; }
+  .pc-sheet img { left: -.87%; width: 108.09%; }
+  .pc-board img { left: -2.31%; width: 122.25%; }
+
+  .pc-review { padding-block: 40px 38px; }
+  .pc-review blockquote { margin-top: 16px; line-height: 1.25; }
+  .pc-review figcaption { margin-top: 25px; }
+
+  .pc-web-canvas { --u: calc(100cqw / 390); width: min(100%, 560px); aspect-ratio: 390 / 2702; }
+  .pc-web-canvas > * { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
+  .pc-web-canvas > .pc-web-paper { height: calc(412 * var(--u)); }
+  .portfolio .pc-web-head h2 { font-size: calc(41 * var(--u)); }
+  .pc-web-lead { width: auto; margin-top: calc(28 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.35; }
+  .pc-web .only-desk { display: none; }
+  .pc-web .only-mob { display: block; }
+  .pc-note-title { font-size: calc(27 * var(--u)); }
+  .pc-note-text { margin-top: calc(6 * var(--u)); font-size: calc(13 * var(--u)); }
+
+}

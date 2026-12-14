@@ -12,9 +12,25 @@ type SendRequestBody = {
   email?: unknown;
   challenge?: unknown;
   website?: unknown;
+  origin?: unknown;
 };
 
 const normalize = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+// Origen del visitante (primer contacto). Llega desde el navegador, así que se limpia y se acota.
+function readOrigin(value: unknown) {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const pick = (key: string, max = 120) => normalize(raw[key]).replace(/[<>]/g, "").slice(0, max);
+  const origin = {
+    source: pick("source"),
+    medium: pick("medium"),
+    campaign: pick("campaign"),
+    landing: pick("landing", 200),
+    firstSeen: pick("firstSeen", 40),
+  };
+  return origin.source ? origin : null;
+}
 
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -53,7 +69,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const template = <EmailTemplate name={name} company={company} email={email} challenge={challenge} />;
+  const origin = readOrigin(body.origin);
+  const template = (
+    <EmailTemplate name={name} company={company} email={email} challenge={challenge} origin={origin} />
+  );
 
   try {
     const html = await render(template);
