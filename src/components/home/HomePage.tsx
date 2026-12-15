@@ -85,11 +85,10 @@ export default function HomePage() {
           <div className="hero-copy">
             <h1>{es ? "Hola, soy" : "Hi, I’m"} <em>Enzo</em></h1>
             <p>{es
-              ? "Transformo planillas, datos y procesos dispersos en un sistema que permite trabajar con más claridad y control en menor tiempo."
-              : "I turn scattered spreadsheets, data and processes into one system, so your business runs with more clarity and control, in less time."}</p>
+              ? "Ayudo a que tu negocio funcione sin que todo dependa de vos."
+              : "I help your business run without everything depending on you."}</p>
             <div className="hero-actions">
-              <a className="home-button" href="#contacto" onClick={() => trackEvent("contact_cta_click", { location: "hero" })}>{es ? "Contame tu situación" : "Tell me your situation"}</a>
-              <a className="folio-link" href="#casos">{es ? "Ver casos" : "See cases"}</a>
+              <a className="home-button" href="#contacto" onClick={() => trackEvent("contact_cta_click", { location: "hero" })}>{es ? "Hablemos" : "Let’s talk"}</a>
             </div>
           </div>
         </div>
