@@ -1,5 +1,7 @@
 import { SITE_URL } from "@/src/constants/seo";
 import { caseStudies } from "@/src/data/case-studies";
+import { blogPosts } from "@/src/data/blog";
+import { pageUrl } from "@/src/lib/seo";
 
 const content = `# Enzo Thome
 
@@ -10,19 +12,28 @@ Enzo Thome trabaja desde Montevideo, Uruguay, con empresas locales e internacion
 ## Páginas principales
 
 - [Inicio](${SITE_URL}): presentación general, servicios, proyectos y contacto.
-- [Servicios](${SITE_URL}/services): resumen de las áreas de trabajo.
-- [Casos](${SITE_URL}/projects): casos reales, con el problema, lo que se construyó y cómo quedó funcionando.
-- [Sobre Enzo](${SITE_URL}/about-me): perfil profesional y forma de trabajo.
+- [Servicios](${pageUrl("es", "/services")}): resumen de las áreas de trabajo.
+- [Casos](${pageUrl("es", "/projects")}): casos reales, con el problema, lo que se construyó y cómo quedó funcionando.
+- [Sobre Enzo](${pageUrl("es", "/about-me")}): perfil profesional y forma de trabajo.
+- [Blog](${pageUrl("es", "/blog")}): respuestas a preguntas de dueños de negocios en Uruguay.
 
 ## Servicios
 
-- [Sistemas internos y control operativo](${SITE_URL}/services/sistemas-internos)
-- [Datos y tableros de gestión](${SITE_URL}/services/datos-y-tableros-de-gestion)
-- [Sitios web y portales conectados](${SITE_URL}/services/sitios-web-para-empresas)
+- [Sistemas internos y control operativo](${pageUrl("es", "/services/sistemas-internos")})
+- [Datos y tableros de gestión](${pageUrl("es", "/services/datos-y-tableros-de-gestion")})
+- [Sitios web y portales conectados](${pageUrl("es", "/services/sitios-web-para-empresas")})
 
 ## Casos
 
-${caseStudies.map(study => `- [${study.title.es}](${SITE_URL}/projects/${study.slug}): ${study.description.es}`).join("\n")}
+${caseStudies.map(study => `- [${study.title.es}](${pageUrl("es", `/projects/${study.slug}`)}): ${study.description.es}`).join("\n")}
+
+## Blog
+
+${blogPosts.map(post => `- [${post.es.title}](${pageUrl("es", `/blog/${post.id}`)}): ${post.es.summary}`).join("\n")}
+
+## English
+
+- [English version](${pageUrl("en", "/")}): the same site in English, under /en.
 
 ## Contacto
 

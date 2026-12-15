@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/src/components/LocalLink";
 import PortfolioLayout from "@/src/components/PortfolioLayout";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { trackEvent } from "@/src/lib/analytics";

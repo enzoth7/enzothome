@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/src/components/LocalLink";
 import PortfolioLayout from "@/src/components/PortfolioLayout";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { INSTAGRAM_URL } from "@/src/constants/seo";

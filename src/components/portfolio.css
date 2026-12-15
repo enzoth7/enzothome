@@ -22,7 +22,7 @@
 .portfolio p { text-wrap: pretty; }
 .folio-navigation { min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .folio-navigation nav, .folio-actions { display: flex; align-items: center; gap: clamp(.85rem, 2vw, 2.25rem); font-weight: 500; }
-.folio-navigation nav a, .folio-actions button { display: inline-flex; align-items: center; min-height: 44px; }
+.folio-navigation nav a, .folio-actions button { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .folio-actions button { cursor: pointer; }
 .folio-mark { width: 98px; height: auto; filter: brightness(0); }
 .folio-button {
@@ -124,6 +124,12 @@
   .folder-index header p { max-width: 37ch; }
   .folder-stack { --step: 25px; --face: clamp(200px,52vw,360px); }
   .folio-wave, .case-folder, .folder-draft { background-image: linear-gradient(rgb(15 23 42 / 69%),rgb(15 23 42 / 69%)), url('/VideoBackground.mobile.v1.poster.webp'); }
+}
+/* Celulares chicos: el menú tiene cuatro enlaces (con Blog) y tiene que entrar en un renglón. */
+@media (max-width: 420px) {
+  .folio-navigation { gap: .5rem; }
+  .folio-navigation nav, .folio-actions { gap: .6rem; font-size: .84rem; }
+  .folio-mark { width: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .case-folder { transition: none; } }
 

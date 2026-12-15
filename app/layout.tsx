@@ -66,13 +66,13 @@ export const metadata: Metadata = {
     siteName: "Enzo Thome",
     locale: "es_UY",
     type: "website",
-    images: [SHARE_IMAGE],
+    images: [SHARE_IMAGE.es],
   },
   twitter: {
     card: "summary_large_image",
     title: "Enzo Thome | Sistemas internos, datos y desarrollo web",
     description: SEO_DESCRIPTION,
-    images: [SHARE_IMAGE],
+    images: [SHARE_IMAGE.es],
   },
   /* La canonical va en cada página: puesta acá se heredaba y mandaba todo a la home. */
   robots: {
@@ -165,7 +165,7 @@ export default async function RootLayout({
                   name: "Enzo Thome",
                   url: SITE_URL,
                   logo: `${SITE_URL}/icon-512.png`,
-                  image: `${SITE_URL}${SHARE_IMAGE.url}`,
+                  image: `${SITE_URL}${SHARE_IMAGE.es.url}`,
                   founder: { "@id": PERSON_ID },
                   address: { "@type": "PostalAddress", addressCountry: "UY", addressLocality: "Montevideo" },
                   sameAs: PROFILES,
@@ -188,7 +188,7 @@ export default async function RootLayout({
                         itemOffered: {
                           "@type": "Service",
                           name: "Sistemas internos y control operativo",
-                          url: `${SITE_URL}/services/sistemas-internos`,
+                          url: `${SITE_URL}/servicios/sistemas-internos`,
                         },
                       },
                       {
@@ -196,7 +196,7 @@ export default async function RootLayout({
                         itemOffered: {
                           "@type": "Service",
                           name: "Datos y tableros de gestión",
-                          url: `${SITE_URL}/services/datos-y-tableros-de-gestion`,
+                          url: `${SITE_URL}/servicios/datos-y-tableros-de-gestion`,
                         },
                       },
                       {
@@ -204,7 +204,7 @@ export default async function RootLayout({
                         itemOffered: {
                           "@type": "Service",
                           name: "Sitios web y portales conectados",
-                          url: `${SITE_URL}/services/sitios-web-para-empresas`,
+                          url: `${SITE_URL}/servicios/sitios-web-para-empresas`,
                         },
                       },
                     ],

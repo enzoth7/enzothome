@@ -11,32 +11,52 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/project",
-        destination: "/projects",
+        destination: "/casos",
         permanent: true,
       },
       {
-        source: "/about-us",
-        destination: "/about-me",
+        source: "/projects",
+        destination: "/casos",
         permanent: true,
       },
       {
-        source: "/sistemas-internos",
-        destination: "/services/sistemas-internos",
-        permanent: true,
-      },
-      {
-        source: "/sitios-web-para-empresas",
-        destination: "/services/sitios-web-para-empresas",
-        permanent: true,
-      },
-      {
-        source: "/casos/pearl-connexions",
-        destination: "/projects/pearl-connexions",
+        source: "/projects/:slug",
+        destination: "/casos/:slug",
         permanent: true,
       },
       {
         source: "/casos/operacion-centralizada",
-        destination: "/projects/matearte",
+        destination: "/casos/matearte",
+        permanent: true,
+      },
+      {
+        source: "/services",
+        destination: "/servicios",
+        permanent: true,
+      },
+      {
+        source: "/services/:slug",
+        destination: "/servicios/:slug",
+        permanent: true,
+      },
+      {
+        source: "/about-me",
+        destination: "/sobre-mi",
+        permanent: true,
+      },
+      {
+        source: "/about-us",
+        destination: "/sobre-mi",
+        permanent: true,
+      },
+      {
+        source: "/sistemas-internos",
+        destination: "/servicios/sistemas-internos",
+        permanent: true,
+      },
+      {
+        source: "/sitios-web-para-empresas",
+        destination: "/servicios/sitios-web-para-empresas",
         permanent: true,
       },
       {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/src/components/LocalLink";
 import MobileLanguageToggle from "@/components/MobileLanguageToggle";
 import Navbar from "@/components/Navbar";
 import SocialRail from "@/components/SocialRail";

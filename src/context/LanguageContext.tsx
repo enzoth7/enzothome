@@ -3,6 +3,8 @@
 import React, { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from "react";
 import { translations } from "@/src/data/translations";
 import type { SiteLanguage } from "@/src/lib/site-language";
+import { usePathname } from "next/navigation";
+import { alternatePath, internalPath } from "@/src/lib/routes";
 
 type Language = SiteLanguage;
 
@@ -61,16 +63,26 @@ function subscribe(onStoreChange: () => void) {
     };
 }
 
-export function LanguageProvider({ children, initialLanguage }: { children: ReactNode; initialLanguage: Language }) {
-    const language = useSyncExternalStore<Language>(
+/**
+ * fixed: el idioma lo decide la dirección (sitio público: /... en español, /en/... en inglés).
+ * Cambiar de idioma lleva a la misma página en el otro idioma. Sin fixed (portal, operaciones) se mantiene
+ * la elección guardada en la cookie.
+ */
+export function LanguageProvider({ children, initialLanguage, fixed = false }: { children: ReactNode; initialLanguage: Language; fixed?: boolean }) {
+    const storedLanguage = useSyncExternalStore<Language>(
         subscribe,
         () => getStoredLanguage(initialLanguage),
         () => initialLanguage
     );
+    const language = fixed ? initialLanguage : storedLanguage;
 
     const toggleLanguage = () => {
         const nextLang = language === "es" ? "en" : "es";
         document.cookie = `language=${nextLang}; Path=/; Max-Age=31536000; SameSite=Lax`;
+        if (fixed) {
+            window.location.assign(alternatePath(window.location.pathname) + window.location.hash);
+            return;
+        }
         try {
             window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLang);
         } catch {
@@ -79,9 +91,13 @@ export function LanguageProvider({ children, initialLanguage }: { children: Reac
         window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
     };
 
+    const pathname = usePathname();
     useEffect(() => {
+        // En el sitio público manda el idioma de la dirección (el proveedor fijo de app/[lang]);
+        // el proveedor general no lo pisa con la cookie.
+        if (!fixed && pathname && internalPath(pathname)) return;
         document.documentElement.lang = language;
-    }, [language]);
+    }, [language, fixed, pathname]);
 
     useEffect(() => {
         if (getCookieLanguage()) return;

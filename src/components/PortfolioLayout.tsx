@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/src/components/LocalLink";
 import { Hurricane } from "next/font/google";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { trackEvent } from "@/src/lib/analytics";
@@ -38,6 +38,7 @@ export default function PortfolioLayout({ children, overlay = false, className =
           <Link href="/projects">{es ? "Casos" : "Cases"}</Link>
           <Link href="/services">{es ? "Servicios" : "Services"}</Link>
           <Link href="/about-me">{es ? "Sobre mí" : "About"}</Link>
+          <Link href="/blog">Blog</Link>
         </nav>
         <div className="folio-actions">
           <button type="button" onClick={toggleLanguage} aria-label={es ? "Switch to English" : "Cambiar a español"}>{language.toUpperCase()}</button>

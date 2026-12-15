@@ -7,7 +7,7 @@ Estados: hecho · fallido · N/A · pendiente · diferido. "Corregido" = estaba 
 - seo.meta.metadata-base: hecho · corregido: plantilla de título pasa a "%s | Enzo Thome" y la descripción usa la frase nueva del inicio.
 - seo.meta.favicon-coherence: hecho · corregido: faltaban favicon.ico (404) y manifest (404). Agregados, con 192 y 512 del isotipo <ET>.
 - seo.meta.canonical-all-pages: hecho · corregido: la canonical estaba en el layout raíz y /portal, /ops y /oauth/consent heredaban la de la home. Ahora va en cada página (helper pageMetadata).
-- seo.meta.hreflang-real-locales: fallido · dueño: decisión de Enzo. El sitio sirve español o inglés en la MISMA URL según el país de la IP o el idioma del navegador. Google rastrea desde EE. UU., así que probablemente indexa la versión en inglés (títulos y descripciones de los casos incluidos). Solución: URLs propias por idioma (/en/...) con hreflang y x-default.
+- seo.meta.hreflang-real-locales: hecho · corregido: español sin prefijo (/casos, /servicios, /sobre-mi) e inglés bajo /en (/en/projects, /en/services, /en/about). Cada página declara su canonical, hreflang es y en, y x-default al español, en el HTML y en el sitemap. El botón de idioma lleva a la misma página en el otro idioma.
 - seo.meta.robots-googlebot: hecho (max-snippet -1, max-image-preview large).
 - seo.meta.geotargeting-signals: pendiente · dueño: Enzo (perfil de Google Business; ver pedidos).
 - seo.meta.noindex-out-sitemap: hecho (/portal, /ops y /oauth/consent son noindex y no están en el sitemap).
@@ -20,8 +20,8 @@ Estados: hecho · fallido · N/A · pendiente · diferido. "Corregido" = estaba 
 - seo.arch.intent-template-onpage: hecho · corregido: títulos de servicios, casos y sobre mí reescritos con la marca al final.
 - seo.onpage.titulos-con-busquedas: pendiente · dueño: Enzo + Search Console. Revisar H2 por página con las búsquedas reales antes de tocar textos visibles.
 - seo.arch.contextual-bidirectional-interlinks: hecho (inicio ↔ casos ↔ servicios).
-- seo.arch.stable-readable-urls: hecho.
-- seo.arch.redirect-map: hecho (308 1 a 1 para /casos/*, /sistemas-internos, /about-us, /project).
+- seo.arch.stable-readable-urls: hecho · las direcciones cambiaron una sola vez para separar idiomas, con 308 directo y enlaces, canonical, hreflang y sitemap actualizados.
+- seo.arch.redirect-map: hecho · corregido: 308 en un solo salto de las direcciones viejas a las nuevas (/projects→/casos, /services→/servicios, /about-me→/sobre-mi, y las anteriores /project, /about-us, /sistemas-internos, /sitios-web-para-empresas, /casos/operacion-centralizada). Las formas internas (/es/..., /en/about-me) redirigen a la pública.
 - seo.arch.facets-search-zero-results: N/A (no hay filtros ni buscador).
 - seo.arch.canonical-vs-redirect: hecho.
 - seo.arch.sitemap-source-of-truth: hecho · corregido: lastmod con la fecha real del último cambio por página (se omite donde no hay fecha confirmada); imagen de la home ya no es el logo.
@@ -69,7 +69,7 @@ Estados: hecho · fallido · N/A · pendiente · diferido. "Corregido" = estaba 
 - seo.qa.og-http-size: hecho (JPEG de 55 a 85 KB).
 - seo.qa.rich-results: diferido · dueño: publicación.
 - seo.qa.sitemap-robots-200: hecho (todas 200, sin noindex, canonical a sí mismas).
-- seo.qa.template-locale-matrix: fallido para inglés (ver hreflang).
+- seo.qa.template-locale-matrix: hecho · 26 direcciones (13 por idioma) responden 200 con lang, título, canonical, hreflang, imagen para compartir y schema de su idioma; 46 enlaces internos sin roturas ni redirecciones; celular 375 sin scroll horizontal.
 - seo.qa.visual-breakpoints: hecho para lo tocado hoy (inicio y casos de Pearl y Taxi Control).
 - seo.qa.internal-links: hecho.
 
@@ -78,7 +78,7 @@ Estados: hecho · fallido · N/A · pendiente · diferido. "Corregido" = estaba 
 - seo.postdeploy.sharing-debugger: diferido · dueño: publicación.
 
 ## 8. Blog
-- seo.blog.exists: fallido · dueño: decisión de Enzo. Sin blog no hay dónde crecer en búsquedas más allá del nombre y los casos. El resto de la sección queda N/A hasta que exista.
+- seo.blog.exists: pendiente · dueño: Enzo (aprobar diseño en Figma y los borradores). Plan con 5 notas en docs/BLOG_PLAN.md.
 
 ## 9. Analítica
 - seo.analytics.evidence-state: pendiente · dueño: Enzo. Configurado y etiqueta servida (G-FB5W87CZBB en el HTML del dominio); eventos sin verificar en DebugView.
@@ -96,7 +96,7 @@ Estados: hecho · fallido · N/A · pendiente · diferido. "Corregido" = estaba 
 - seo.tech.real-404: hecho (404 real).
 - seo.tech.trailing-slash: hecho (/services/ → /services).
 - seo.tech.safe-environments: hecho (las vistas previas de Vercel no son el dominio canónico).
-- seo.tech.international-routing: fallido · mismo problema que hreflang: idioma automático por IP en la misma URL.
+- seo.tech.international-routing: hecho · corregido: la dirección decide el idioma; no hay cambio automático por país ni por navegador en el sitio público (el portal y operaciones mantienen su elección guardada).
 - seo.tech.image-seo: hecho.
 - seo.tech.llms-txt: hecho · corregido: suma los 6 casos desde los mismos datos que el sitemap.
 - seo.cwv.assets: pendiente · los videos del inicio y de los casos no tienen caché larga (no tienen versión en el nombre). Sin datos de campo a mano.
@@ -120,10 +120,9 @@ Estados: hecho · fallido · N/A · pendiente · diferido. "Corregido" = estaba 
 - seo.aeo.zero-click-mentions: pendiente · dueño: Enzo.
 
 ## Pedidos a Enzo
-- ¿Separamos el sitio en español y en inglés con URLs propias (/en/...)?
-- ¿Arrancamos un blog?
+- Aprobar el diseño del blog en Figma y los borradores de docs/BLOG_PLAN.md.
 - Perfil de Google Business (si lo querés) y su link de reseñas.
 - Teléfono o WhatsApp público, rango de precios y año en que empezaste a trabajar por tu cuenta.
 - Confirmar si Search Console está verificado y con qué cuenta.
 
-RESULTADO: 57 hechos (13 corregidos hoy) · 4 fallidos · 19 pendientes · 4 diferidos · 10 N/A
+RESULTADO: 60 hechos (16 corregidos hoy) · 0 fallidos · 20 pendientes · 4 diferidos · 10 N/A
