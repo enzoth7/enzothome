@@ -10,6 +10,7 @@ import { caseReviews } from "@/src/data/case-reviews";
 import type { CaseStudy } from "@/src/data/case-studies";
 import CaseChat from "./CaseChat";
 import CaseNext from "./CaseNext";
+import CaseBrand from "./CaseBrand";
 import "./pearl.css";
 
 /* Caso Pearl Connexions, pasado de Figma: "Caso, Pearl Connexions — Desktop 1440" y "Mobile 390".
@@ -106,6 +107,7 @@ export default function PearlCase({ study, next }: { study: CaseStudy; next: Pic
     <PortfolioLayout className="case-pearl">
       <section className="wrap pc-hero">
         <Link href="/projects" className="pc-back">{c.allCases}</Link>
+        <CaseBrand slug={study.slug} client={study.client} />
         <h1>{study.title[language]}</h1>
         <div className="pc-lead">{study.intro[language]}</div>
         {board && (

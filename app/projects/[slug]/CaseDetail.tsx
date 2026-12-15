@@ -14,6 +14,7 @@ import AncapCase from "./AncapCase";
 import TaxiCase from "./TaxiCase";
 import { CaseLogic, CaseVoice } from "./CaseVoice";
 import CaseNext from "./CaseNext";
+import CaseBrand from "./CaseBrand";
 
 export default function CaseDetail({ study, next }: { study: CaseStudy; next: Pick<CaseStudy, "title" | "slug" | "client"> }) {
   const { language } = useLanguage();
@@ -28,6 +29,7 @@ export default function CaseDetail({ study, next }: { study: CaseStudy; next: Pi
   return <PortfolioLayout>
     <div className="wrap case-opening">
       <Link href="/projects" className="folio-link">{es ? "Todos los casos" : "All cases"}</Link>
+      <CaseBrand slug={study.slug} client={study.client} />
       <h1>{study.title[language]}</h1>
       <p>{study.intro[language]}</p>
       {study.cover && <a href={study.cover.src} aria-label={`${es ? "Ampliar imagen" : "Enlarge image"}: ${study.cover.alt[language]}`} className="case-cover">

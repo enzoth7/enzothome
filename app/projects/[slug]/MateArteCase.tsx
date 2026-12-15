@@ -3,8 +3,10 @@
 
 import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { IBM_Plex_Sans } from "next/font/google";
 import PortfolioLayout from "@/src/components/PortfolioLayout";
+import CaseBrand from "./CaseBrand";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { caseReviews } from "@/src/data/case-reviews";
 import type { CaseStudy } from "@/src/data/case-studies";
@@ -163,10 +165,10 @@ export default function MateArteCase({ study, next }: { study: CaseStudy; next: 
   const review = caseReviews.matearte;
 
   return (
-    <PortfolioLayout className={`case-matearte ${plexItalic.variable}`} footerBack={{ href: "/projects", label: c.allCases }}>
+    <PortfolioLayout className={`case-matearte ${plexItalic.variable}`}>
       <section className="wrap ma-hero">
-        <Image className="ma-logo" src="/home/logo-matearte.webp" width={76} height={76} alt="" priority />
-        <div className="ma-client">{study.client}</div>
+        <Link href="/projects" className="ma-back">{c.allCases}</Link>
+        <CaseBrand slug={study.slug} client={study.client} />
         <h1>{study.title[language]}</h1>
         <div className="ma-lead">{c.lead}</div>
         <div className="ma-window">

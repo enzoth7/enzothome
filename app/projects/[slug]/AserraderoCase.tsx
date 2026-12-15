@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PortfolioLayout from "@/src/components/PortfolioLayout";
+import CaseBrand from "./CaseBrand";
 import { useLanguage } from "@/src/context/LanguageContext";
 import type { CaseStudy } from "@/src/data/case-studies";
 import CaseChat from "./CaseChat";
@@ -76,9 +77,10 @@ export default function AserraderoCase({ study, next }: { study: CaseStudy; next
   );
 
   return (
-    <PortfolioLayout className="case-aserradero" footerBack={{ href: "/projects", label: c.allCases }}>
+    <PortfolioLayout className="case-aserradero">
       <section className="wrap pc-hero">
         <Link href="/projects" className="pc-back">{c.allCases}</Link>
+        <CaseBrand slug={study.slug} client={study.client} />
         <h1>{study.title[language]}</h1>
         <div className="pc-lead">{study.intro[language]}</div>
         {cover && (
