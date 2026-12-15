@@ -114,7 +114,8 @@
   .portfolio .ma-hero h1 { margin-top: 37px; line-height: .98; }
   .ma-lead { margin-top: 46px; }
   .ma-window { width: 92%; }
-  .ma-window video { aspect-ratio: 318 / 300; }
+  /* El video es horizontal: en el celular se muestra entero, sin recortarlo. */
+  .ma-window video { aspect-ratio: 1440 / 760; object-fit: contain; }
 
   .ma-compare {
     grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--split) minmax(0, 1fr);

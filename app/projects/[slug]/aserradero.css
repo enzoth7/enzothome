@@ -57,8 +57,6 @@
 /* ---------- Celular ---------- */
 @media (max-width: 800px) {
   /* La portada del aserradero se ve entera también en el celular. */
-  .case-aserradero .pc-capture { aspect-ratio: auto; }
-  .case-aserradero .pc-capture img { height: auto; }
 
   .as-text { margin-top: 18px; line-height: 1.38; }
   .as-shot, .as-calendar-shot, .as-sheet { border-radius: 6px; }

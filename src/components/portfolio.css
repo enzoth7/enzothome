@@ -137,6 +137,12 @@
 }
 .portfolio.reveal-ready [data-reveal="up"]:not(.revealed) { opacity: 0; transform: translateY(44px); }
 .portfolio.reveal-ready [data-reveal="right"]:not(.revealed) { opacity: 0; transform: translateX(56px); }
+/* Nada se sale de la pantalla a los costados (si no, en el celular la página "baila" y aparece una barra blanca). */
+.portfolio { overflow-x: clip; }
+@media (max-width: 800px) {
+  /* En el celular lo que entra desde la derecha entra desde abajo: así no empuja el ancho de la página. */
+  .portfolio.reveal-ready [data-reveal="right"]:not(.revealed) { transform: translateY(44px); }
+}
 .portfolio.reveal-ready [data-reveal="zoom"]:not(.revealed) { opacity: 0; transform: scale(.86); }
 .portfolio.reveal-ready [data-reveal="fade"]:not(.revealed) { opacity: 0; }
 .portfolio.reveal-ready [data-reveal="fade"]:not(.reveal-done) { transition: opacity 1400ms ease; }

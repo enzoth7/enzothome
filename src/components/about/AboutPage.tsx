@@ -23,8 +23,8 @@ const PATH: Step[] = [
   { years: "2023", place: both("Coderhouse", "Coderhouse"), logos: ["coderhouse"], text: both("Certificado en Data Analytics: mis primeros tableros y análisis de datos.", "Data Analytics certificate: my first dashboards and data analysis.") },
   { years: "2023 - 2024", place: both("Belambra, Francia", "Belambra, France"), logos: ["belambra"], text: both("Control de stock, compras y proveedores en una cadena hotelera de los Alpes franceses.", "Stock control, purchasing and suppliers at a hotel chain in the French Alps.") },
   { years: "2025", place: both("Google, IBM y Ceibal", "Google, IBM and Ceibal"), logos: ["google", "ibm", "ceibal"], text: both("Certificados en Google Data Analytics y en Python para ciencia de datos.", "Certificates in Google Data Analytics and in Python for data science.") },
-  { years: "2025", place: both("Enzo Thome", "Enzo Thome"), logos: ["et"], text: both("Base de datos, estructura organizativa y modelos de machine learning para la agencia.", "Database, organisational structure and machine learning models for the agency.") },
-  { years: "2026", place: both("Polarist", "Polarist"), logos: ["polaristclub"], text: both("COO y cofundador: tecnología y operaciones de una empresa de inteligencia artificial.", "COO and co-founder: technology and operations at an artificial intelligence company.") },
+  { years: "2025", place: both("Enzo Thome", "Enzo Thome"), logos: ["et"], text: both("Creación de soluciones digitales para empresas: automatizaciones, desarrollo web y tableros de gestión.", "Digital solutions for businesses: automations, web development and management dashboards.") },
+  { years: "2026", place: both("Polarist", "Polarist"), logos: ["polaristclub"], text: both("COO y cofundador: gestión de operaciones, tecnología y finanzas en una empresa de asesorías y formaciones en inteligencia artificial.", "COO and co-founder: running operations, technology and finance at a company that offers artificial intelligence consulting and training.") },
 ];
 
 const GALLERY = [

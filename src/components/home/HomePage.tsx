@@ -117,9 +117,19 @@ export default function HomePage() {
                   <Link
                     href={`/projects/${item.slug}`}
                     className={index === active ? "active" : ""}
-                    onMouseEnter={() => setActive(index)}
-                    onFocus={() => setActive(index)}
-                    onClick={() => trackEvent("case_view", { case: item.slug, location: "home" })}
+                    // En el celular el toque también dispara "mouse encima" y foco: solo cuentan donde hay mouse de verdad.
+                    onMouseEnter={() => { if (window.matchMedia("(hover: hover)").matches) setActive(index); }}
+                    onFocus={() => { if (window.matchMedia("(hover: hover)").matches) setActive(index); }}
+                    onClick={event => {
+                      // En pantallas táctiles el primer toque muestra el video del caso; para entrar está el enlace de abajo del video.
+                      if (index !== active && window.matchMedia("(hover: none)").matches) {
+                        event.preventDefault();
+                        setActive(index);
+                        document.querySelector(".working-stage")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                        return;
+                      }
+                      trackEvent("case_view", { case: item.slug, location: "home" });
+                    }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={item.logo} width={56} height={56} alt="" loading="lazy" />
@@ -152,6 +162,10 @@ export default function HomePage() {
                 return <Image key={item.slug} className={index === active ? "active" : ""} src={cover.src} alt={index === active ? cover.alt[language] : ""} fill sizes="(max-width: 800px) 89vw, 626px" />;
               })}
             </div>
+            <Link className="folio-link working-open" href={`/projects/${WORKING[active].slug}`}
+              onClick={() => trackEvent("case_view", { case: WORKING[active].slug, location: "home" })}>
+              {es ? `Ver el caso de ${WORKING[active].name}` : `See the ${WORKING[active].name} case`}
+            </Link>
             {WORKING.map((item, index) => item.review && index === active ? (
               <figure key={item.slug} className="working-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

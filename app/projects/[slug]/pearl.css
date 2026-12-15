@@ -72,8 +72,8 @@
   .pc-lead { max-width: 340px; margin-top: 24px; line-height: 1.47; }
   .pc-frame { margin-top: 24px; }
   /* En el celular la captura se ve más grande: llena la caja y se recorta desde la izquierda. */
-  .pc-capture { aspect-ratio: 346 / 216; border-radius: 6px; }
-  .pc-capture img { height: 100%; object-fit: cover; object-position: left top; }
+  /* En el celular la captura se ve entera, con su propia proporción: nada cortado a los costados. */
+  .pc-capture { border-radius: 6px; }
 
   .pc-work { padding-block: 77px 49px; }
   .pc-work-text { margin-top: 19px; }
@@ -85,7 +85,7 @@
   .pc-review blockquote { margin-top: 16px; line-height: 1.25; }
   .pc-review figcaption { margin-top: 25px; }
 
-  .pc-web-canvas { --u: calc(100cqw / 390); width: min(100%, 560px); aspect-ratio: 390 / 2702; }
+  .pc-web-canvas { --u: calc(100cqw / 390); width: min(100%, 560px); aspect-ratio: 390 / 2450; }
   .pc-web-canvas > * { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); }
   .pc-web-canvas > .pc-web-paper { height: calc(412 * var(--u)); }
   .portfolio .pc-web-head h2 { font-size: calc(41 * var(--u)); }

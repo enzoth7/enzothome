@@ -82,14 +82,14 @@ const DESK_MARKS: Mark[] = [
 const MOBILE_NOTES: Note[] = [
   { x: 13, y: 545, w: 90, title: { es: "Apoyos", en: "Support" }, text: { es: "Tipos de atención.", en: "Types of support." } },
   { x: 13, y: 721, w: 90, title: { es: "Consultas", en: "Enquiries" }, text: { es: "Por dónde empezar.", en: "Where to start." } },
-  { x: 279, y: 1912, w: 101, title: { es: "Galería", en: "Gallery" }, text: { es: "La casa por dentro.", en: "The home inside." } },
-  { x: 279, y: 2259, w: 101, title: { es: "Ubicación", en: "Location" }, text: { es: "El mapa de la zona.", en: "A map of the area." } },
+  { x: 279, y: 1660, w: 101, title: { es: "Galería", en: "Gallery" }, text: { es: "La casa por dentro.", en: "The home inside." } },
+  { x: 279, y: 2007, w: 101, title: { es: "Ubicación", en: "Location" }, text: { es: "El mapa de la zona.", en: "A map of the area." } },
 ];
 const MOBILE_MARKS: Mark[] = [
   { file: "trazo-movil-apoyos", x: 79, y: 612, w: 37, h: 14 },
   { file: "trazo-movil-consultas", x: 79, y: 770, w: 37, h: 27 },
-  { file: "trazo-movil-galeria", x: 263, y: 1979, w: 29, h: 14 },
-  { file: "trazo-movil-galeria", x: 263, y: 2326, w: 29, h: 14 },
+  { file: "trazo-movil-galeria", x: 263, y: 1727, w: 29, h: 14 },
+  { file: "trazo-movil-galeria", x: 263, y: 2074, w: 29, h: 14 },
 ];
 
 const desk = (x: number, y: number, w: number) => ({ "--x": x, "--y": y, "--w": w }) as CSSProperties;
@@ -169,7 +169,7 @@ export default function PearlCase({ study, next }: { study: CaseStudy; next: Pic
           )}
           {house && (
             <a className="pc-web-shot" href={house.image.src} aria-label={`${c.enlarge}: ${house.image.alt[language]}`}
-              style={{ ...desk(72, 1664, 510), ...mobile(22, 1853, 248) }}>
+              style={{ ...desk(72, 1664, 510), ...mobile(22, 1601, 248) }}>
               <Image src={house.image.src} width={house.image.width} height={house.image.height} alt={house.image.alt[language]} sizes="(max-width: 800px) 64vw, 510px" />
             </a>
           )}

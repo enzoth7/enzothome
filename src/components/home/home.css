@@ -63,6 +63,12 @@
 .working-card strong, .voice-stack strong { display: block; color: var(--ink); font-size: .9375rem; font-weight: 600; }
 @keyframes home-rise { from { opacity: 0; transform: translateY(10px); } }
 @media (hover: hover) and (min-width: 801px) { .working-list a:not(.active) { opacity: .55; } }
+/* Enlace al caso debajo del video: solo en pantallas táctiles, donde tocar un nombre muestra su video. */
+.working-open { display: none; }
+@media (hover: none) {
+  .working-open { display: inline-block; margin-top: 18px; }
+  .working-list a:not(.active) { opacity: .55; }
+}
 
 /* Dos problemas */
 .home-problem { position: relative; display: flex; align-items: flex-end; min-height: clamp(540px, 52.8vw, 760px); overflow: hidden; isolation: isolate; background: var(--ink); color: var(--paper); }

@@ -60,9 +60,10 @@
   .about-opening figure { aspect-ratio: 1 / 1.1; }
   .portfolio .about-opening h1 { text-align: left; }
   .about-path h2 { text-align: left; }
-  .about-path ol { gap: 1.75rem; padding-left: 1.75rem; }
+  /* Mismo espacio del año a su tarjeta y de la tarjeta al año siguiente. */
+  .about-path ol { gap: 22px; padding-left: 1.75rem; }
   .about-path ol::before { inset: .5rem auto .5rem 7px; }
-  .about-path li { grid-template-columns: minmax(0, 1fr); row-gap: .6rem; }
+  .about-path li { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
   .about-path li::before { left: calc(-1.75rem + 7.5px); top: 1.3rem; box-shadow: 0 0 0 5px var(--paper); }
   .path-years, .about-path li.flip .path-years { order: 0; justify-self: start; }
   .path-card, .about-path li.flip .path-card { order: 1; justify-self: stretch; width: auto; padding: 20px 18px; }
