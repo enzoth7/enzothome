@@ -11,6 +11,7 @@ import type { CaseStudy } from "@/src/data/case-studies";
 import CaseChat from "./CaseChat";
 import CaseNext from "./CaseNext";
 import CaseBrand from "./CaseBrand";
+import CaseHeroVideo from "./CaseHeroVideo";
 import "./pearl.css";
 
 /* Caso Pearl Connexions, pasado de Figma: "Caso, Pearl Connexions — Desktop 1440" y "Mobile 390".
@@ -112,9 +113,7 @@ export default function PearlCase({ study, next }: { study: CaseStudy; next: Pic
         <div className="pc-lead">{study.intro[language]}</div>
         {board && (
           <div className="pc-frame">
-            <a className="pc-capture" href={board.src} aria-label={`${c.enlarge}: ${board.alt[language]}`}>
-              <Image src={board.src} width={board.width} height={board.height} alt={board.alt[language]} sizes="(max-width: 800px) 110vw, 930px" priority />
-            </a>
+            <CaseHeroVideo src="/home/panel-pearl.mp4" poster="/home/panel-pearl-poster.webp" label={board.alt[language]} />
           </div>
         )}
       </section>

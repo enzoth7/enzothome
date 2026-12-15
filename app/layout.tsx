@@ -7,6 +7,7 @@ import AttributionCapture from "@/components/AttributionCapture";
 import { LanguageProvider } from "@/src/context/LanguageContext";
 import { requestSiteLanguage } from "@/src/lib/request-site-language";
 import { INSTAGRAM_URL, SITE_URL } from "@/src/constants/seo";
+import { BUSINESS_ID, PERSON_ID, SHARE_IMAGE, WEBSITE_ID } from "@/src/lib/seo";
 import "./globals.css";
 
 
@@ -17,14 +18,22 @@ const plexSans = IBM_Plex_Sans({
 });
 
 const SEO_DESCRIPTION =
-  "Centralizo datos y operaciones dispersas en sistemas internos, paneles y sitios web conectados. Trabajo con empresas uruguayas y de distintos países.";
+  "Soy Enzo Thome y ayudo a que tu negocio funcione sin que todo dependa de vos: sistemas internos, tableros y webs a medida. Desde Uruguay, con casos reales.";
+
+/* Perfiles verificados de Enzo: van en el schema de la persona y del negocio. */
+const PROFILES = [
+  INSTAGRAM_URL,
+  "https://www.linkedin.com/in/enzothome/",
+  "https://github.com/enzoth7",
+  "https://es.fiverr.com/enzoth98",
+];
 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Enzo Thome | Sistemas internos, datos y desarrollo web",
-    template: "Enzo Thome | %s",
+    template: "%s | Enzo Thome",
   },
   description: SEO_DESCRIPTION,
   applicationName: "Enzo Thome",
@@ -57,17 +66,15 @@ export const metadata: Metadata = {
     siteName: "Enzo Thome",
     locale: "es_UY",
     type: "website",
-    images: [{ url: "/LogoET.png", alt: "Enzo Thome" }],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Enzo Thome | Sistemas internos, datos y desarrollo web",
     description: SEO_DESCRIPTION,
-    images: [{ url: "/LogoET.png", alt: "Enzo Thome" }],
+    images: [SHARE_IMAGE],
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
+  /* La canonical va en cada página: puesta acá se heredaba y mandaba todo a la home. */
   robots: {
     index: true,
     follow: true,
@@ -126,11 +133,11 @@ export default async function RootLayout({
               "@graph": [
                 {
                   "@type": "Person",
-                  "@id": `${SITE_URL}/#person`,
+                  "@id": PERSON_ID,
                   name: "Enzo Thome",
                   jobTitle: "Consultor y desarrollador de sistemas",
                   url: SITE_URL,
-                  image: `${SITE_URL}/1_ext.webp`,
+                  image: `${SITE_URL}/about/enzo-retrato-nitido.webp`,
                   email: "mailto:enzothome1@gmail.com",
                   description: SEO_DESCRIPTION,
                   address: {
@@ -147,21 +154,21 @@ export default async function RootLayout({
                     "Desarrollo web",
                     "Integración de sistemas",
                   ],
-                  sameAs: [
-                    INSTAGRAM_URL,
-                    "https://www.linkedin.com/in/enzothome/",
-                    "https://github.com/enzoth7",
-                    "https://es.fiverr.com/enzoth98",
-                  ],
+                  worksFor: { "@type": "Organization", name: "Polarist", url: "https://polaristclub.com" },
+                  alumniOf: { "@type": "EducationalOrganization", name: "UTU" },
+                  sameAs: PROFILES,
                 },
                 {
                   "@type": "ProfessionalService",
-                  "@id": `${SITE_URL}/#business`,
+                  "@id": BUSINESS_ID,
+                  description: SEO_DESCRIPTION,
                   name: "Enzo Thome",
                   url: SITE_URL,
-                  logo: `${SITE_URL}/LogoET.png`,
-                  image: `${SITE_URL}/LogoET.png`,
-                  founder: { "@id": `${SITE_URL}/#person` },
+                  logo: `${SITE_URL}/icon-512.png`,
+                  image: `${SITE_URL}${SHARE_IMAGE.url}`,
+                  founder: { "@id": PERSON_ID },
+                  address: { "@type": "PostalAddress", addressCountry: "UY", addressLocality: "Montevideo" },
+                  sameAs: PROFILES,
                   areaServed: [
                     { "@type": "Country", name: "Uruguay" },
                     { "@type": "Place", name: "International" },
@@ -205,23 +212,13 @@ export default async function RootLayout({
                 },
                 {
                   "@type": "WebSite",
-                  "@id": `${SITE_URL}/#website`,
+                  "@id": WEBSITE_ID,
                   name: "Enzo Thome",
                   url: SITE_URL,
                   description: SEO_DESCRIPTION,
                   inLanguage: ["es", "en"],
-                  publisher: { "@id": `${SITE_URL}/#business` },
-                },
-                {
-                  "@type": "WebPage",
-                  "@id": `${SITE_URL}/#webpage`,
-                  url: SITE_URL,
-                  name: "Enzo Thome | Sistemas internos, datos y desarrollo web",
-                  isPartOf: { "@id": `${SITE_URL}/#website` },
-                  about: { "@id": `${SITE_URL}/#person` },
-                  mainEntity: { "@id": `${SITE_URL}/#business` },
-                  inLanguage: "es",
-                },
+                  publisher: { "@id": BUSINESS_ID },
+                }
               ],
             })
           }}

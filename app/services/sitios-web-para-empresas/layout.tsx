@@ -1,13 +1,25 @@
-import type { Metadata } from "next";
 import { SITE_URL } from "@/src/constants/seo";
+import { BUSINESS_ID, WEBSITE_ID, jsonLd, pageMetadata } from "@/src/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Enzo Thome | Desarrollo web para empresas" },
+const path = "/services/sitios-web-para-empresas";
+const url = SITE_URL + path;
+
+export const metadata = pageMetadata({
+  path,
+  title: "Desarrollo web para empresas: sitios, portales y tiendas | Enzo Thome",
   description: "Sitios web, portales y tiendas conectados con formularios, pagos y datos para acompañar la operación real de cada empresa.",
-  keywords: ["desarrollo web para empresas", "sitios web Uruguay", "portales web a medida", "tiendas online conectadas"],
-  alternates: { canonical: `${SITE_URL}/services/sitios-web-para-empresas` },
-  openGraph: { title: "Enzo Thome | Sitios web conectados al negocio", description: "Sitios, portales y tiendas que forman parte de la operación de la empresa.", url: `${SITE_URL}/services/sitios-web-para-empresas`, siteName: "Enzo Thome", locale: "es_UY", type: "website", images: [{ url: "/LogoET.png", alt: "Sitios web y portales conectados" }] },
-  twitter: { card: "summary_large_image", title: "Enzo Thome | Sitios web conectados al negocio", description: "Sitios, portales y tiendas que forman parte de la operación de la empresa.", images: [{ url: "/LogoET.png", alt: "Sitios web y portales conectados" }] },
-};
+  shareDescription: "Sitios, portales y tiendas que forman parte de la operación de la empresa.",
+});
 
-export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</>; }
+const schema = [
+  { "@type": "WebPage", "@id": `${url}#page`, url, name: "Sitios web y portales conectados", inLanguage: "es", isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": `${url}#service` } },
+  { "@type": "Service", "@id": `${url}#service`, name: "Sitios web y portales conectados", description: "Sitios web, portales y tiendas conectados con formularios, pagos y datos para acompañar la operación real de cada empresa.", url, provider: { "@id": BUSINESS_ID },
+    areaServed: [{ "@type": "Country", name: "Uruguay" }, { "@type": "Place", name: "Internacional" }] },
+];
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
+    {children}
+  </>;
+}

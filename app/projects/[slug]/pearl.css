@@ -12,6 +12,8 @@
 .pc-frame { margin-top: clamp(50px, 5.2vw, 75px); }
 .pc-capture { position: relative; display: block; overflow: hidden; border: 1px solid rgb(15 23 42 / 12%); border-radius: 10px; }
 .pc-capture img { display: block; width: 100%; height: auto; }
+/* Video del panel (Pearl y Taxi Control), a su proporción. */
+.pc-video video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 760; object-fit: cover; object-position: left top; }
 
 /* ---------- El trabajo empieza después de la revisión ---------- */
 .pc-work { padding-block: clamp(90px, 10.28vw, 148px) clamp(56px, 5.2vw, 75px); }

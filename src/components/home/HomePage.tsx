@@ -161,10 +161,6 @@ export default function HomePage() {
                 return <Image key={item.slug} className={index === active ? "active" : ""} src={cover.src} alt={index === active ? cover.alt[language] : ""} fill sizes="(max-width: 800px) 89vw, 626px" />;
               })}
             </div>
-            <Link className="folio-link working-open" href={`/projects/${WORKING[active].slug}`}
-              onClick={() => trackEvent("case_view", { case: WORKING[active].slug, location: "home" })}>
-              {es ? `Ver el caso de ${WORKING[active].name}` : `See the ${WORKING[active].name} case`}
-            </Link>
             {WORKING.map((item, index) => item.review && index === active ? (
               <figure key={item.slug} className="working-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -176,6 +172,11 @@ export default function HomePage() {
                 </figcaption>
               </figure>
             ) : null)}
+            {/* Debajo del comentario: en el celular el comentario sube sobre el video y tapaba el enlace. */}
+            <Link className="folio-link working-open" href={`/projects/${WORKING[active].slug}`}
+              onClick={() => trackEvent("case_view", { case: WORKING[active].slug, location: "home" })}>
+              {es ? `Ver el caso de ${WORKING[active].name}` : `See the ${WORKING[active].name} case`}
+            </Link>
           </div>
         </div>
       </section>

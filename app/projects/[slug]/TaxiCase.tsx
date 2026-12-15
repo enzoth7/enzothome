@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PortfolioLayout from "@/src/components/PortfolioLayout";
 import CaseBrand from "./CaseBrand";
+import CaseHeroVideo from "./CaseHeroVideo";
 import { useLanguage } from "@/src/context/LanguageContext";
 import type { CaseStudy } from "@/src/data/case-studies";
 import CaseNext from "./CaseNext";
@@ -44,9 +45,7 @@ export default function TaxiCase({ study, next }: { study: CaseStudy; next: Pick
         <div className="pc-lead">{study.intro[language]}</div>
         {board && (
           <div className="pc-frame">
-            <a className="pc-capture" href={board.src} aria-label={`${c.enlarge}: ${board.alt[language]}`}>
-              <Image src={board.src} width={board.width} height={board.height} alt={board.alt[language]} sizes="(max-width: 800px) 110vw, 1208px" priority />
-            </a>
+            <CaseHeroVideo src="/home/panel-taxi.mp4" poster="/home/panel-taxi-poster.webp" label={board.alt[language]} />
           </div>
         )}
       </section>

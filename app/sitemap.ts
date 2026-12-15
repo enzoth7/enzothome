@@ -2,59 +2,34 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/src/constants/seo";
 import { caseStudies } from "@/src/data/case-studies";
 
-const LAST_CONTENT_UPDATE = new Date("2026-09-24T00:00:00.000Z");
+/* lastModified = última fecha real en que cambió el contenido de esa página (a mano, nunca la hora del build).
+   Se omite donde no hay una fecha confirmada. */
+const UPDATED: Record<string, string> = {
+  "": "2026-12-14",
+  "/about-me": "2026-12-14",
+  "/services/sistemas-internos": "2026-09-24",
+  "/services/datos-y-tableros-de-gestion": "2026-09-24",
+  "/services/sitios-web-para-empresas": "2026-09-24",
+  "/projects/pearl-connexions": "2026-12-14",
+  "/projects/taxi-control": "2026-12-14",
+};
+
+const entry = (path: string, images: string[] = []): MetadataRoute.Sitemap[number] => ({
+  url: SITE_URL + path,
+  ...(UPDATED[path] && { lastModified: new Date(`${UPDATED[path]}T00:00:00.000Z`) }),
+  ...(images.length && { images: images.map(src => SITE_URL + src) }),
+});
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: SITE_URL,
-      lastModified: LAST_CONTENT_UPDATE,
-      changeFrequency: "weekly",
-      priority: 1,
-      images: [`${SITE_URL}/LogoET.png`],
-    },
-    {
-      url: `${SITE_URL}/services`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      images: [`${SITE_URL}/projects/casos/servicios-trabajo.webp`],
-    },
-    {
-      url: `${SITE_URL}/services/sistemas-internos`,
-      lastModified: LAST_CONTENT_UPDATE,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      images: [`${SITE_URL}/se%C3%B1ales/a.jpg`],
-    },
-    {
-      url: `${SITE_URL}/services/datos-y-tableros-de-gestion`,
-      lastModified: LAST_CONTENT_UPDATE,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      images: [`${SITE_URL}/se%C3%B1ales/b.png`],
-    },
-    {
-      url: `${SITE_URL}/services/sitios-web-para-empresas`,
-      lastModified: LAST_CONTENT_UPDATE,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      images: [`${SITE_URL}/se%C3%B1ales/c.png`],
-    },
-    {
-      url: `${SITE_URL}/projects`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      images: caseStudies.flatMap(study => study.cover ? [SITE_URL + study.cover.src] : []),
-    },
-    ...caseStudies.map(study => ({
-      url: `${SITE_URL}/projects/${study.slug}`,
-      ...(study.cover && { images: [study.cover, ...(study.strips ?? []).map(strip => strip.image)].map(image => SITE_URL + image.src) }),
-    })),
-    {
-      url: `${SITE_URL}/about-me`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-      images: [`${SITE_URL}/1_ext.webp`],
-    },
+    entry("", ["/og/inicio.jpg", "/home/hero-escenario.webp"]),
+    entry("/services"),
+    entry("/services/sistemas-internos", ["/se%C3%B1ales/a.jpg"]),
+    entry("/services/datos-y-tableros-de-gestion", ["/se%C3%B1ales/b.png"]),
+    entry("/services/sitios-web-para-empresas", ["/se%C3%B1ales/c.png"]),
+    entry("/projects", caseStudies.flatMap(study => study.cover ? [study.cover.src] : [])),
+    ...caseStudies.map(study => entry(`/projects/${study.slug}`,
+      study.cover ? [study.cover, ...(study.strips ?? []).map(strip => strip.image)].map(image => image.src) : [])),
+    entry("/about-me", ["/about/enzo-retrato-nitido.webp"]),
   ];
 }

@@ -85,6 +85,14 @@ const nextConfig: NextConfig = {
         source: "/VideoBackground.mobile.v1.poster.webp",
         headers: immutableMediaCache,
       },
+      {
+        // Encabezados mínimos de seguridad en todo el sitio.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
     ];
   },
 };
